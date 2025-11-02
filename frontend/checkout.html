@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - House of Bore</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <header>
+    <h1>HOUSE OF BORE FASHION HUB</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="cart.html">🛒(<span id="cart-count">0</span>)</a>
+      <a href="about.html">About</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div id="welcomeMessage" class="welcome-message"></div>
+    <button id="logoutBtn" class="btn-logout hidden">Logout</button>
+  </header>
+
+  <main class="checkout-section">
+    <h1>Checkout</h1>
+    <form id="checkoutForm">
+     
+
+      <label for="phone">M-Pesa Number:</label>
+      <input type="text" id="phone" placeholder="07XXXXXXXX" required>
+      <button type="submit" class="btn">Pay Now</button>
+    </form>
+    <div id="paymentStatus"></div>
+  </main>
+
+  <script src="js/cart.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

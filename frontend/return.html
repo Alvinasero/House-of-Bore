@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Return a Product - House of Bore</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+  <header>
+    <h1>HOUSE OF BORE FASHION HUB</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="products.html">Shop</a>
+      <a href="cart.html">🛒(<span id="cart-count">0</span>)</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div id="welcomeMessage" class="welcome-message"></div>
+    <button id="logoutBtn" class="btn-logout hidden">Logout</button>
+  </header>
+
+  <main class="return-section">
+    <h1>Return a Product</h1>
+    <p>If the product you received is not what you ordered, please fill in the form below. We’ll process your return within 48 hours.</p>
+
+    <form id="returnForm" enctype="multipart/form-data">
+      <label for="orderId">Order ID:</label>
+      <input type="text" id="orderId" placeholder="Enter your order ID" required />
+
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" placeholder="John Doe" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="you@example.com" required />
+
+      <label for="phone">Phone:</label>
+      <input type="text" id="phone" placeholder="07XXXXXXXX" required />
+
+      <label for="reason">Reason for Return:</label>
+      <textarea id="reason" rows="4" placeholder="Explain the issue..." required></textarea>
+
+      <label for="image">Upload Photo (optional):</label>
+      <input type="file" id="image" accept="image/*" />
+
+      <button type="submit" class="btn">Submit Return Request</button>
+    </form>
+
+    <p id="returnResponse"></p>
+  </main>
+
+  <footer>
+    <p>© 2025 ShopEase | All Rights Reserved</p>
+  </footer>
+<div id="toast"></div>
+
+  <script src="js/cart.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/return.js"></script>
+</body>
+</html>
