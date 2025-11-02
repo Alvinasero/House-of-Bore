@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const BACKEND_URL = 'http://localhost:5000';
+    const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com';
     const checkoutForm = document.getElementById('checkoutForm');
     const paymentStatus = document.getElementById('paymentStatus');
 

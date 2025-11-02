@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000"; // change if backend is hosted
+const API_BASE = "https://house-of-bore-fashionhub.onrender.com"; // change if backend is hosted
 
 document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
   e.preventDefault();

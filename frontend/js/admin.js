@@ -1,6 +1,6 @@
 // admin.js
 // Replace with your backend base URL
-const BACKEND_URL = "http://localhost:5000";
+const BACKEND_URL = "https://house-of-bore-fashionhub.onrender.com";
 let returnsTableBody, ordersTableBody, feedbackTableBody, productTableBody, addProductForm, refreshBtn;
 
 document.addEventListener('DOMContentLoaded', () => {
