@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com';
   const nameInput = document.getElementById('name');
   const emailInput = document.getElementById('email');
 
@@ -33,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (imageFile) formData.append("image", imageFile);
 
   try {
-    const res = await fetch("http://localhost:5000/returns", { // Assumes BACKEND_URL
+    const res = await fetch(`${BACKEND_URL}/returns`, {
       method: "POST",
       body: formData,
     });
