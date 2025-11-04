@@ -2,6 +2,9 @@
 body { background: #eff5f6; color: #333; }
 
 /* Navbar */
+header h1{
+margin: 0 !important;
+}
 header {
   position: sticky;
   top: 0;
@@ -207,6 +210,8 @@ input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
   header {
     flex-direction: column;
     padding: 15px; /* Reduce padding on small screens */
+    padding: 10px 15px; /* Adjust padding for a compact look */
+    gap: 15px; /* Add space between header items */
   }
 
   header h1 {

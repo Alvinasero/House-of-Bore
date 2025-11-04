@@ -184,3 +184,51 @@ footer {
 .social-icons a:hover img {
   transform: scale(1.2);
 }
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 15px; /* Reduce padding on small screens */
+    padding: 10px 15px; /* Adjust padding for a compact look */
+    gap: 15px; /* Add space between header items */
+  }
+
+  header h1 {
+    margin-bottom: 15px; /* Reduce space below the title */
+    font-size: 20px; /* Optionally, make the title font smaller */
+  }
+
+  .nav-links {
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 60px 15px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Shrink nav on small screens */
+  nav {
+    padding: 10px 8px; /* Reduce padding */
+    gap: 10px; /* Reduce space between links */
+  }
+
+  nav a {
+    font-size: 14px; /* Make link text smaller */
+  }
+}
