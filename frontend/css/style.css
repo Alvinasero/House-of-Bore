@@ -16,14 +16,14 @@ header {
 }
 
 nav {
-  
   display: flex;
-  justify-content: space-between;
+  justify-content: center; /* Center the links */
   align-items: center;
   background: #222;
   padding: 15px 20px; /* Reduced padding for smaller screens */
   color: #fff;
   flex-wrap: wrap; /* Allow wrapping on small screens */
+  gap: 15px; /* Add space between wrapped links */
 }
 .nav-links { list-style: none; display: flex; gap: 20px; }
 .nav-links a { color: #fff; text-decoration: none; font-weight: 500; }
@@ -205,11 +205,12 @@ input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
 @media (max-width: 768px) {
   header {
     flex-direction: column;
-    padding: 20px;
+    padding: 15px; /* Reduce padding on small screens */
   }
 
   header h1 {
-    margin-bottom: 20px;
+    margin-bottom: 15px; /* Reduce space below the title */
+    font-size: 20px; /* Optionally, make the title font smaller */
   }
 
   .nav-links {
