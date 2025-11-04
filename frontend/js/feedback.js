@@ -1,4 +1,4 @@
-const API_BASE = "https://house-of-bore-fashionhub.onrender.com"; // change if backend is hosted
+const BACKEND_URL = "https://house-of-bore-fashionhub.onrender.com"; // change if backend is hosted
 
 document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -14,7 +14,7 @@ document.getElementById("feedbackForm").addEventListener("submit", async (e) => 
   }
 
   try {
-    const res = await fetch(`${API_BASE}/feedback`, {
+    const res = await fetch(`${BACKEND_URL}/api/feedback`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, subject, message })

@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com';
+    const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com'; // No /api
     const checkoutForm = document.getElementById('checkoutForm');
     const paymentStatus = document.getElementById('paymentStatus');
 
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         try {
-            const res = await fetch(`${BACKEND_URL}/payments/stk-push`, {
+            const res = await fetch(`${BACKEND_URL}/api/payments/stk-push`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

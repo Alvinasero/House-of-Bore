@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com';
+  const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com'; // No /api
 
   const welcomeMessage = document.getElementById('welcomeMessage');
   const logoutBtn = document.getElementById('logoutBtn');
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function fetchFeaturedProducts() {
     try {
       featuredProductsContainer.innerHTML = '<p>Loading products...</p>';
-      const response = await fetch(`${BACKEND_URL}/products`);
+      const response = await fetch(`${BACKEND_URL}/api/products`);
       if (!response.ok) throw new Error('Network response was not ok');
       const allProducts = await response.json();
       renderProducts(allProducts.slice(0, 4)); // Show first 4

@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com';
+  const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com'; // No /api
   const productGrid = document.getElementById('productGrid');
   const filterButtons = document.querySelectorAll('.filter-btn');
   let allProducts = [];
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function fetchProducts() {
     try {
       productGrid.innerHTML = '<p>Loading products...</p>';
-      const response = await fetch(`${BACKEND_URL}/products`, { cache: 'no-cache' });
+      const response = await fetch(`${BACKEND_URL}/api/products`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Network response was not ok');
       allProducts = await response.json();
       renderProducts(allProducts);

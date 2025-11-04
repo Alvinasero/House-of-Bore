@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com';
+  const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com'; // No /api
 
   // Auth form elements
   const showSignInBtn = document.getElementById('showSignIn');
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       featuredProductsGrid.innerHTML = '<p>Loading products...</p>';
       // Assuming your /products route returns all products
-      const response = await fetch(`${BACKEND_URL}/products`);
+      const response = await fetch(`${BACKEND_URL}/api/products`);
       if (!response.ok) throw new Error('Network response was not ok');
       const allProducts = await response.json();
       // Display the first 4 products as featured

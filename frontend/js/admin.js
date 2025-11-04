@@ -60,7 +60,7 @@ async function authFetch(url, options = {}) {
 async function loadReturns() {
   returnsTableBody.innerHTML = "<tr><td colspan='8'>Loading...</td></tr>";
   try {
-    const res = await authFetch(`${BACKEND_URL}/returns`);
+    const res = await authFetch(`${BACKEND_URL}/api/returns`);
     const data = await res.json();
     if (!Array.isArray(data) || data.length === 0) {
       returnsTableBody.innerHTML = "<tr><td colspan='8'>No return requests.</td></tr>";
@@ -75,7 +75,7 @@ async function loadReturns() {
 
 function makeReturnRow(r) {
   const proofLink = r.image
-    ? `<a href="${BACKEND_URL}/${r.image.startsWith('uploads/') ? '' : 'uploads/'}${r.image}" target="_blank">View</a>`
+    ? `<a href="${BACKEND_URL}${r.image}" target="_blank">View</a>`
     : "—";
   const statusClass = r.status.toLowerCase() === "pending" ? "pending"
                     : r.status.toLowerCase() === "approved" ? "approved"
@@ -101,7 +101,7 @@ function makeReturnRow(r) {
 async function updateReturn(id, status) {
   showConfirmation(`Set return ${id} to ${status}?`, async () => {
     try { // This function is correct, using /returns
-      const res = await authFetch(`${BACKEND_URL}/returns/${id}`, {
+      const res = await authFetch(`${BACKEND_URL}/api/returns/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status })
@@ -119,7 +119,7 @@ async function updateReturn(id, status) {
 async function deleteReturn(id) {
   showConfirmation('Are you sure you want to delete this return request?', async () => {
     try {
-      const res = await authFetch(`${BACKEND_URL}/returns/${id}`, {
+      const res = await authFetch(`${BACKEND_URL}/api/returns/${id}`, {
         method: 'DELETE',
       });
       if (!res.ok) {
@@ -139,7 +139,7 @@ async function deleteReturn(id) {
 async function loadOrders() {
   ordersTableBody.innerHTML = "<tr><td colspan='7'>Loading...</td></tr>";
   try {
-    const res = await authFetch(`${BACKEND_URL}/orders/recent`);
+    const res = await authFetch(`${BACKEND_URL}/api/orders/recent`);
     const data = await res.json();
     if (!Array.isArray(data) || data.length === 0) {
       ordersTableBody.innerHTML = "<tr><td colspan='7'>No recent orders.</td></tr>";
@@ -173,7 +173,7 @@ function makeOrderRow(o) {
 async function markRefunded(orderId) {
   showConfirmation(`Mark order ${orderId} as Refunded?`, async () => { // Note: The POST method was changed in a previous step.
     try {
-      const res = await authFetch(`${BACKEND_URL}/orders/${orderId}/refund`, { method: "POST" });
+      const res = await authFetch(`${BACKEND_URL}/api/orders/${orderId}/refund`, { method: "POST" });
       const json = await res.json();
       showToast(json.message || "Updated");
       await loadOrders();
@@ -187,7 +187,7 @@ async function markRefunded(orderId) {
 async function deleteOrder(orderId) {
   showConfirmation(`Are you sure you want to permanently delete order ${orderId}? This cannot be undone.`, async () => {
     try {
-      const res = await authFetch(`${BACKEND_URL}/orders/${orderId}`, {
+      const res = await authFetch(`${BACKEND_URL}/api/orders/${orderId}`, {
         method: 'DELETE',
       });
       if (!res.ok) {
@@ -207,7 +207,7 @@ async function deleteOrder(orderId) {
 async function loadFeedback() {
   feedbackTableBody.innerHTML = "<tr><td colspan='6'>Loading...</td></tr>";
   try {
-    const res = await authFetch(`${BACKEND_URL}/feedback`);
+    const res = await authFetch(`${BACKEND_URL}/api/feedback`);
     const data = await res.json();
     if (!Array.isArray(data) || data.length === 0) {
       feedbackTableBody.innerHTML = "<tr><td colspan='6'>No feedback submissions.</td></tr>";
@@ -238,7 +238,7 @@ function makeFeedbackRow(f) {
 async function deleteFeedback(id) {
   showConfirmation('Are you sure you want to delete this feedback?', async () => {
     try {
-      const res = await authFetch(`${BACKEND_URL}/feedback/${id}`, {
+      const res = await authFetch(`${BACKEND_URL}/api/feedback/${id}`, {
         method: 'DELETE',
       });
       if (!res.ok) {
@@ -258,7 +258,7 @@ async function loadProducts() {
   productTableBody.innerHTML = "<tr><td colspan='6'>Loading...</td></tr>";
   try {
     // This is a public route, so we can use normal fetch
-    const res = await fetch(`${BACKEND_URL}/products`);
+    const res = await fetch(`${BACKEND_URL}/api/products`);
     const data = await res.json();
     if (!Array.isArray(data) || data.length === 0) {
       productTableBody.innerHTML = "<tr><td colspan='6'>No products found.</td></tr>";
@@ -291,7 +291,7 @@ async function handleAddProduct(e) {
   const formData = new FormData(e.target);
 
   try {
-    const res = await authFetch(`${BACKEND_URL}/products`, {
+    const res = await authFetch(`${BACKEND_URL}/api/products`, {
       method: 'POST',
       body: formData, // When using FormData, browser sets Content-Type automatically
     });
@@ -311,7 +311,7 @@ async function handleAddProduct(e) {
 async function deleteProduct(id) {
   showConfirmation('Are you sure you want to delete this product?', async () => {
     try {
-      const res = await authFetch(`${BACKEND_URL}/products/${id}`, {
+      const res = await authFetch(`${BACKEND_URL}/api/products/${id}`, {
         method: 'DELETE',
       });
       if (!res.ok) {

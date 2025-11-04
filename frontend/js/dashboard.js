@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com';
+    const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com'; // No /api
 
     const welcomeMessage = document.getElementById('welcomeMessage');
     const dashboardTitle = document.getElementById('dashboard-title');
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Fetch and Display Order History ---
     async function fetchOrderHistory() {
         try {
-            const res = await fetch(`${BACKEND_URL}/orders/my-orders`, {
+            const res = await fetch(`${BACKEND_URL}/api/orders/my-orders`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Fetch and Display Return History ---
     async function fetchReturnHistory() {
         try {
-            const res = await fetch(`${BACKEND_URL}/returns/my-returns`, {
+            const res = await fetch(`${BACKEND_URL}/api/returns/my-returns`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
