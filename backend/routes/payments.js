@@ -1,5 +1,6 @@
 import express from "express";
 import mpesa from "../config/mpesaClient.js";
+import Order from "../models/Order.js"; // Import the Order model
 const router = express.Router();
 
 router.post("/stk-push", async (req, res) => {
@@ -23,6 +24,55 @@ router.post("/stk-push", async (req, res) => {
     console.error("STK push failed:", err.response?.data || err.message);
     res.status(500).json({ message: "STK push failed", error: err.message });
   }
+});
+
+// M-PESA CALLBACK HANDLER
+router.post("/callback", async (req, res) => {
+  console.log("M-Pesa Callback Received:", JSON.stringify(req.body, null, 2));
+
+  const callbackData = req.body.Body.stkCallback;
+  const resultCode = callbackData.ResultCode;
+
+  if (resultCode === 0) {
+    // --- PAYMENT WAS SUCCESSFUL ---
+    console.log("✅ Payment successful.");
+
+    const metadata = callbackData.CallbackMetadata.Item;
+    const amount = metadata.find(i => i.Name === "Amount").Value;
+    const transactionCode = metadata.find(i => i.Name === "MpesaReceiptNumber").Value;
+    const phone = metadata.find(i => i.Name === "PhoneNumber").Value.toString();
+
+    // NOTE: This is a simplified approach. In a real application, you would
+    // temporarily store the cart details against the CheckoutRequestID when the
+    // STK push is initiated, and retrieve them here to create the order.
+    // For now, we cannot recreate the exact order as the cart data is lost.
+    // We will create a placeholder order.
+
+    try {
+      const newOrder = new Order({
+        // user: find user by phone or from a temporary store
+        customerName: `User ${phone}`, // Placeholder
+        items: [], // Placeholder - cart data is not available here
+        total: amount,
+        phone: phone,
+        transactionCode: transactionCode,
+        status: 'Paid',
+      });
+
+      await newOrder.save();
+      console.log("📦 Order created successfully:", newOrder._id);
+
+    } catch (orderError) {
+      console.error("❌ Error creating order after payment:", orderError);
+    }
+
+  } else {
+    // --- PAYMENT FAILED OR WAS CANCELLED ---
+    console.log("❌ Payment failed or was cancelled. Reason:", callbackData.ResultDesc);
+  }
+
+  // Respond to Safaricom to acknowledge receipt of the callback
+  res.status(200).json({ ResultCode: 0, ResultDesc: "Accepted" });
 });
 
 export default router;
