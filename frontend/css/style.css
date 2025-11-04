@@ -237,6 +237,16 @@ input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
     align-items: center;
     text-align: center;
   }
+
+  /* Shrink nav on small screens */
+  nav {
+    padding: 10px 8px; /* Reduce padding */
+    gap: 10px; /* Reduce space between links */
+  }
+
+  nav a {
+    font-size: 14px; /* Make link text smaller */
+  }
 }
 /* Toast Notification */
 #toast {
