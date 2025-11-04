@@ -2,8 +2,8 @@
 import Mpesa from 'mpesa-node';
 
 const credentials = {
-  clientKey: process.env.MPESA_CONSUMER_KEY,
-  clientSecret: process.env.MPESA_CONSUMER_SECRET,
+  consumerKey: process.env.MPESA_CONSUMER_KEY,
+  consumerSecret: process.env.MPESA_CONSUMER_SECRET,
   initiatorPassword: process.env.MPESA_PASSKEY,
   securityCredential: process.env.MPESA_SECURITY_CREDENTIAL,
   certificatePath: 'keys/sandbox.cer', // optional for C2B
