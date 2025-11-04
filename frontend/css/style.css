@@ -22,8 +22,9 @@ nav {
   background: #222;
   padding: 15px 20px; /* Reduced padding for smaller screens */
   color: #fff;
-  flex-wrap: wrap; /* Allow wrapping on small screens */
+  flex-wrap: nowrap; /* Prevent wrapping on all screens */
   gap: 15px; /* Add space between wrapped links */
+  overflow-x: auto; /* Allow horizontal scrolling on small screens */
 }
 .nav-links { list-style: none; display: flex; gap: 20px; }
 .nav-links a { color: #fff; text-decoration: none; font-weight: 500; }
