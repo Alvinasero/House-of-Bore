@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const welcomeMessage = document.getElementById('welcomeMessage');
   const logoutBtn = document.getElementById('logoutBtn');
-  const featuredProductsContainer = document.getElementById('featuredProductsContainer');
+  const featuredProductsContainer = document.getElementById('featuredProducts');
   const cartCount = document.getElementById('cart-count');
 
   // --- Security Check ---

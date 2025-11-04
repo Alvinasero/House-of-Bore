@@ -164,25 +164,41 @@ function makeOrderRow(o) {
       <td>${escapeHtml(o.status || "—")}</td>
       <td>
         <button class="btn-small btn-refund" onclick="markRefunded('${o._id}')">Mark Refunded</button>
+        <button class="btn-small btn-reject" onclick="deleteOrder('${o._id}')" style="margin-left: 5px;">Delete</button>
       </td>
     </tr>
   `;
 }
 
 async function markRefunded(orderId) {
-  showConfirmation(`Mark order ${orderId} as Refunded?`, async () => {
+  showConfirmation(`Mark order ${orderId} as Refunded?`, async () => { // Note: The POST method was changed in a previous step.
     try {
-      const res = await authFetch(`${BACKEND_URL}/orders/${orderId}/refund`, {
-        method: "PUT",
-        headers: { "Content-Type":"application/json" },
-        body: JSON.stringify({ status: "Refunded" })
-      });
+      const res = await authFetch(`${BACKEND_URL}/orders/${orderId}/refund`, { method: "POST" });
       const json = await res.json();
       showToast(json.message || "Updated");
       await loadOrders();
     } catch (err) {
       showToast("Failed to update order", true);
       console.error("Mark refunded error:", err);
+    }
+  });
+}
+
+async function deleteOrder(orderId) {
+  showConfirmation(`Are you sure you want to permanently delete order ${orderId}? This cannot be undone.`, async () => {
+    try {
+      const res = await authFetch(`${BACKEND_URL}/orders/${orderId}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.message || 'Failed to delete order');
+      }
+      showToast('Order deleted successfully!');
+      await loadOrders(); // Refresh the orders list
+    } catch (err) {
+      showToast(`Error: ${err.message}`, true);
+      console.error("Delete order error:", err);
     }
   });
 }

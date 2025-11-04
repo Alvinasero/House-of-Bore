@@ -10,10 +10,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
+    // Helper to format phone number to 254... format
+    function formatPhoneNumber(phone) {
+        if (phone.startsWith('07')) {
+            return '254' + phone.substring(1);
+        }
+        if (phone.startsWith('+254')) {
+            return phone.substring(1);
+        }
+        return phone; // Assume it's already in the correct format
+    }
+
     checkoutForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         paymentStatus.textContent = 'Processing payment... Please check your phone to enter your M-Pesa PIN.';
-
         const phone = document.getElementById('phone').value;
         const cart = JSON.parse(localStorage.getItem('shopease_cart') || '[]');
 
@@ -28,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const paymentData = {
             items: cart,
             total,
-            phone,
+            phone: formatPhoneNumber(phone),
         };
 
         try {

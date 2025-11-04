@@ -63,4 +63,46 @@ router.get('/recent', requireAuth, async (req, res) => {
     }
 });
 
+// @route   PUT /orders/:id/refund
+// @desc    Update an order status to 'Refunded'
+// @access  Private (Admin)
+router.post('/:id/refund', requireAuth, async (req, res) => {
+    if (!req.admin) {
+        return res.status(403).json({ message: 'Not authorized, admins only.' });
+    }
+
+    try {
+        const order = await Order.findById(req.params.id);
+
+        if (order) {
+            order.status = 'Refunded';
+            await order.save();
+            res.json({ message: 'Order has been marked as refunded.' });
+        } else {
+            res.status(404).json({ message: 'Order not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
+// @route   DELETE /orders/:id
+// @desc    Delete an order
+// @access  Private (Admin)
+router.delete('/:id', requireAuth, async (req, res) => {
+    if (!req.admin) {
+        return res.status(403).json({ message: 'Not authorized, admins only.' });
+    }
+
+    try {
+        const order = await Order.findByIdAndDelete(req.params.id);
+        if (!order) {
+            return res.status(404).json({ message: 'Order not found' });
+        }
+        res.json({ message: 'Order deleted successfully.' });
+    } catch (error) {
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
 export default router;

@@ -13,8 +13,9 @@ router.post('/stk-push', requireAuth, async (req, res) => {
     const { phone, total, items } = req.body;
     const user = req.user; // from requireAuth middleware
 
-    // For simplicity, we'll use a total of 1 KES for testing.
-    const amount = 1; // Use total in production
+    // M-Pesa API requires the amount to be a whole number.
+    // We round up to ensure the full amount is covered.
+    const amount = Math.ceil(total);
 
     try {
         // Use the centralized function to initiate the STK push
