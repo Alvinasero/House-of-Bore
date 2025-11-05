@@ -14,12 +14,12 @@ router.post("/stk-push", async (req, res) => {
 
   try {
     const response = await mpesa.lipaNaMpesaOnline({
-      BusinessShortCode: "174379",
+      BusinessShortCode: process.env.MPESA_BUSINESS_SHORT_CODE,//"174379"
       passKey: process.env.MPESA_PASSKEY,
       // The amount should be a number. Let's ensure it is.
       Amount: amount,
       PartyA: phone,
-      PartyB: "174379", //  For CustomerPayBillOnline, PartyB is same as BusinessShortCode
+      PartyB: process.env.MPESA_BUSINESS_SHORT_CODE, // "174379" For CustomerPayBillOnline, PartyB is same as BusinessShortCode
       PhoneNumber: phone,
       CallBackURL: "https://house-of-bore-fashionhub.onrender.com/payments/callback",
       AccountReference: "HouseOfBore",
