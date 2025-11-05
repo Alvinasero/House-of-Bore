@@ -11,7 +11,7 @@ router.post("/stk-push", async (req, res) => {
       BusinessShortCode: "174379",
       Amount: amount,
       PartyA: phone,
-      PartyB: "174379",
+      PartyB: "600000",
       PhoneNumber: phone,
       CallBackURL: "https://house-of-bore-fashionhub.onrender.com/payments/callback",
       AccountReference: "HouseOfBore",
