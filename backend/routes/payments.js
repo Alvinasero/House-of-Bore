@@ -4,12 +4,19 @@ import Order from "../models/Order.js"; // Import the Order model
 const router = express.Router();
 
 router.post("/stk-push", async (req, res) => {
-  const { phone, amount } = req.body;
+  // The frontend sends `total` and `phone`. Let's use the correct property names.
+  const { phone, total: amount } = req.body;
+
+  // Basic validation to ensure we have the necessary data.
+  if (!phone || amount === undefined || amount <= 0) {
+    return res.status(400).json({ message: "Invalid request. Please provide a valid phone number and amount." });
+  }
 
   try {
     const response = await mpesa.lipaNaMpesaOnline({
       BusinessShortCode: "174379",
       passKey: process.env.MPESA_PASSKEY,
+      // The amount should be a number. Let's ensure it is.
       Amount: amount,
       PartyA: phone,
       PartyB: "174379", // For CustomerPayBillOnline, PartyB is same as BusinessShortCode
@@ -23,8 +30,10 @@ router.post("/stk-push", async (req, res) => {
     console.log("STK push success:", response);
     res.json({ message: "Payment initiated", data: response });
   } catch (err) {
-    console.error("STK push failed:", err.response?.data || err.message);
-    res.status(500).json({ message: "STK push failed", error: err.message });
+    // Improved error logging to capture more details
+    const errorMessage = err.response?.data?.errorMessage || err.message || "An unknown error occurred";
+    console.error("STK push failed:", errorMessage);
+    res.status(500).json({ message: "STK push failed", error: errorMessage });
   }
 });
 

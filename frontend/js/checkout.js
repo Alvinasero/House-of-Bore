@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await res.json();
 
             if (!res.ok) {
-                throw new Error(data.message || 'Failed to initiate payment.');
+                throw new Error(data.error || data.message || 'Failed to initiate payment.');
             }
 
             // Payment initiated successfully
