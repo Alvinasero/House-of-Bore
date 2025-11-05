@@ -9,13 +9,15 @@ router.post("/stk-push", async (req, res) => {
   try {
     const response = await mpesa.lipaNaMpesaOnline({
       BusinessShortCode: "174379",
+      passKey: process.env.MPESA_PASSKEY,
       Amount: amount,
       PartyA: phone,
-      PartyB: "600000",
+      PartyB: "174379", // For CustomerPayBillOnline, PartyB is same as BusinessShortCode
       PhoneNumber: phone,
       CallBackURL: "https://house-of-bore-fashionhub.onrender.com/payments/callback",
       AccountReference: "HouseOfBore",
       TransactionDesc: "E-commerce payment",
+      TransactionType: "CustomerPayBillOnline",
     });
 
     console.log("STK push success:", response);
