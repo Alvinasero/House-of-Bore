@@ -1,5 +1,5 @@
 import express from "express";
-import mpesa from "../config/mpesaClient.js";
+import mpesa from "../config/mpesa.js";
 import Order from "../models/Order.js"; // Import the Order model
 const router = express.Router();
 
