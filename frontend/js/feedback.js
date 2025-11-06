@@ -1,4 +1,4 @@
-const BACKEND_URL = "https://house-of-bore-fashionhub.onrender.com"; // change if backend is hosted
+javascriptconst BACKEND_URL = "https://house-of-bore-fashionhub.onrender.com"; // change if backend is hosted
 
 document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
   e.preventDefault();

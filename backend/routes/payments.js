@@ -1,11 +1,15 @@
 import express from "express";
 import mpesa from "../config/mpesa.js";
-import Order from "../models/Order.js"; // Import the Order model
+import Order from "../models/Order.js";
+import Payment from "../models/payment.js"; // Import the Payment model
+import requireAuth from '../middleware/auth.js'; // We need user context
+
 const router = express.Router();
 
-router.post("/stk-push", async (req, res) => {
-  // The frontend sends `total` and `phone`. Let's use the correct property names.
-  const { phone, total: amount } = req.body;
+// Use requireAuth to get the logged-in user's details
+router.post("/stk-push", requireAuth, async (req, res) => {
+  // The frontend sends `total`, `phone`, and `items`.
+  const { phone, total: amount, items } = req.body;
 
   // Basic validation to ensure we have the necessary data.
   if (!phone || amount === undefined || amount <= 0) {
@@ -14,7 +18,7 @@ router.post("/stk-push", async (req, res) => {
 
   try {
     const response = await mpesa.lipaNaMpesaOnline({
-      BusinessShortCode: process.env.MPESA_BUSINESS_SHORT_CODE,//"174379"
+      BusinessShortCode: process.env.MPESA_BUSINESS_SHORT_CODE, //"174379"
       passKey: process.env.MPESA_PASSKEY,
       // The amount should be a number. Let's ensure it is.
       Amount: amount,
@@ -27,8 +31,26 @@ router.post("/stk-push", async (req, res) => {
       TransactionType: "CustomerPayBillOnline",
     });
 
+    // --- SAVE PENDING TRANSACTION ---
+    // Save the transaction details so we can retrieve them in the callback
+    const newPayment = new Payment({
+      checkoutRequestId: response.CheckoutRequestID,
+      amount: amount,
+      phone: phone,
+      user: {
+        id: req.user.id,
+        name: req.user.name,
+      },
+      items: items, // Save the cart items
+    });
+    await newPayment.save();
+
     console.log("STK push success:", response);
-    res.json({ message: "Payment initiated", data: response });
+    // Send the CheckoutRequestID to the frontend
+    res.json({
+      message: "Payment initiated",
+      checkoutRequestId: response.CheckoutRequestID,
+    });
   } catch (err) {
     // Improved error logging to capture more details
     const errorMessage = err.response?.data?.errorMessage || err.message || "An unknown error occurred";
@@ -44,35 +66,34 @@ router.post("/callback", async (req, res) => {
   const callbackData = req.body.Body.stkCallback;
   const resultCode = callbackData.ResultCode;
 
-  if (resultCode === 0) {
-    // --- PAYMENT WAS SUCCESSFUL ---
-    console.log("✅ Payment successful.");
+  // Find the pending payment using the CheckoutRequestID
+  const payment = await Payment.findOne({ checkoutRequestId: callbackData.CheckoutRequestID });
+  if (!payment) {
+    console.error(`❌ Payment with CheckoutRequestID ${callbackData.CheckoutRequestID} not found.`);
+    return res.status(200).json({ ResultCode: 0, ResultDesc: "Accepted" });
+  }
 
+  payment.raw = req.body; // Store the full callback payload
+
+  if (resultCode === 0) { // --- PAYMENT WAS SUCCESSFUL ---
     const metadata = callbackData.CallbackMetadata.Item;
-    const amount = metadata.find(i => i.Name === "Amount").Value;
     const transactionCode = metadata.find(i => i.Name === "MpesaReceiptNumber").Value;
-    const phone = metadata.find(i => i.Name === "PhoneNumber").Value.toString();
 
-    // NOTE: This is a simplified approach. In a real application, you would
-    // temporarily store the cart details against the CheckoutRequestID when the
-    // STK push is initiated, and retrieve them here to create the order.
-    // For now, we cannot recreate the exact order as the cart data is lost.
-    // We will create a placeholder order.
+    payment.mpesaReceiptNumber = transactionCode;
+    payment.status = 'completed';
 
     try {
       const newOrder = new Order({
-        // user: find user by phone or from a temporary store
-        customerName: `User ${phone}`, // Placeholder
-        items: [], // Placeholder - cart data is not available here
-        total: amount,
-        phone: phone,
+        user: payment.user.id,
+        customerName: payment.user.name,
+        items: payment.items, // Use the saved items
+        total: payment.amount,
+        phone: payment.phone,
         transactionCode: transactionCode,
-        status: 'Paid',
+        status: 'Paid', // Or 'Processing'
       });
-
       await newOrder.save();
       console.log("📦 Order created successfully:", newOrder._id);
-
     } catch (orderError) {
       console.error("❌ Error creating order after payment:", orderError);
     }
@@ -80,10 +101,29 @@ router.post("/callback", async (req, res) => {
   } else {
     // --- PAYMENT FAILED OR WAS CANCELLED ---
     console.log("❌ Payment failed or was cancelled. Reason:", callbackData.ResultDesc);
+    payment.status = 'failed';
   }
+
+  await payment.save();
 
   // Respond to Safaricom to acknowledge receipt of the callback
   res.status(200).json({ ResultCode: 0, ResultDesc: "Accepted" });
+});
+
+
+// --- POLLING ENDPOINT ---
+router.get('/status/:checkoutRequestId', async (req, res) => {
+  const { checkoutRequestId } = req.params;
+  try {
+    const payment = await Payment.findOne({ checkoutRequestId });
+    if (!payment) {
+      return res.status(404).json({ status: 'not_found' });
+    }
+    res.json({ status: payment.status }); // 'pending', 'completed', or 'failed'
+  } catch (error) {
+    console.error("Error fetching payment status:", error);
+    res.status(500).json({ message: "Server Error" });
+  }
 });
 
 export default router;

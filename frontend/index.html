@@ -4,75 +4,113 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FashionHub | Your Style, Your Way</title>
-  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/jumia-inspired.css" />
   <style>
     .admin-fab {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background-color: #007bff;
-      color: white;
-      padding: 15px;
-      border-radius: 50%;
+      background-color: var(--secondary-color);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 50px;
       text-align: center;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
       text-decoration: none;
       font-size: 16px;
+      z-index: 999;
+    }
+    .hero-content .cta-btn {
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 12px 25px;
+      border-radius: 5px;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 1rem;
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <nav class="navbar">
-      <h1 class="logo">House Of Bore FashionHub</h1>  
-      <div class="nav-buttons">
-        <button id="showSignIn" class="btn">Sign In</button>
+  <header class="main-header">
+    <div class="header-content">
+      <a href="index.html" class="logo">HOUSE OF BORE FASHION HUB</a>
+      <div class="header-nav">
+        <a href="#authSection" id="showSignIn" class="btn">Sign In</a>
       </div>
-    </nav>
-
-    <div class="hero-content">
-      <h2>Discover the Latest Trends in Fashion</h2>
-      <p>Shop your favorite outfits from top designers and streetwear brands all in one place.</p>
-      <a href="#authSection" id="shopNowBtn" class="cta-btn">Shop Now</a>
     </div>
   </header>
 
-  <!-- === AUTH SECTION === -->
-  <section class="auth-section" id="authSection">
-    <div class="auth-container">
-      <!-- SIGN IN -->
-      <form id="signInForm" class="auth-form">
-        <h3>Welcome Back</h3>
-        <input type="email" id="signinEmail" placeholder="Email" required />
-        <input type="password" id="signinPassword" placeholder="Password" required />
-        <button type="submit" class="btn">Sign In</button>
-        <p>Don't have an account? <span id="switchToSignUp">Sign Up</span></p>
-      </form>
+  <main>
+    <section class="hero">
+      <h2>Discover the Latest Trends in Fashion</h2>
+      <p>Shop your favorite outfits from top designers and streetwear brands all in one place.</p>
+      <a href="#authSection" id="shopNowBtn" class="cta-btn">Shop Now</a>
+    </section>
 
-      <!-- SIGN UP -->
-      <form id="signUpForm" class="auth-form hidden">
-        <h3>Create Account</h3>
-        <input type="text" id="signupName" placeholder="Full Name" required />
-        <input type="email" id="signupEmail" placeholder="Email" required />
-        <input type="password" id="signupPassword" placeholder="Password" required />
-        <button type="submit" class="btn">Sign Up</button>
-        <p>Already have an account? <span id="switchToSignIn">Sign In</span></p>
-      </form>
-    </div>
-  </section>
+    <!-- === AUTH SECTION === -->
+    <section class="auth-section card-section" id="authSection">
+      <div class="auth-container">
+        <!-- SIGN IN -->
+        <form id="signInForm" class="auth-form">
+          <h3>Welcome Back</h3>
+          <input type="email" id="signinEmail" placeholder="Email" required />
+          <input type="password" id="signinPassword" placeholder="Password" required />
+          <button type="submit" class="btn">Sign In</button>
+          <p>Don't have an account? <a href="#" id="switchToSignUp">Sign Up</a></p>
+        </form>
 
-  <!-- === FEATURED PRODUCTS === -->
-  <section class="featured">
-    <h2>✨ Featured Products</h2>
-    <div class="product-grid" id="featuredProducts"></div>
-  </section>
+        <!-- SIGN UP -->
+        <form id="signUpForm" class="auth-form" style="display: none;">
+          <h3>Create Account</h3>
+          <input type="text" id="signupName" placeholder="Full Name" required />
+          <input type="email" id="signupEmail" placeholder="Email" required />
+          <input type="password" id="signupPassword" placeholder="Password" required />
+          <button type="submit" class="btn">Sign Up</button>
+          <p>Already have an account? <a href="#" id="switchToSignIn">Sign In</a></p>
+        </form>
+      </div>
+    </section>
 
-  <footer>
-    <p>&copy; 2025 FashionHub | All Rights Reserved</p>
-  </footer>
+    <!-- === FEATURED PRODUCTS === -->
+    <section class="card-section">
+      <h2>✨ Featured Products</h2>
+      <div class="product-grid" id="featuredProducts"></div>
+    </section>
+  </main>
 
   <div id="toast"></div>
-
+<footer>
+    <div class="footer-content">
+      <div class="footer-column links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column social">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/houseofbore.ke/?utm_source=qr&r=nametag" aria-label="Instagram"><img src="images/square-instagram-brands-solid-full.svg" alt="Instagram"></a>
+          <a href="https://www.tiktok.com/@labanbore?_r=1&_d=eeiak4idaia17j&sec_uid=MS4wLjABAAAAdJeck6hcFAoCAlurLYT_QcLwd4H0OzAGLETMoEhQjeojdhmEJLabrX3651SQseWD&share_author_id=7289060357144986629&sharer_language=en&source=h5_m&u_code=eae1db1ii55g89&timestamp=1761642948&user_id=7289060357144986629&sec_user_id=MS4wLjABAAAAdJeck6hcFAoCAlurLYT_QcLwd4H0OzAGLETMoEhQjeojdhmEJLabrX3651SQseWD&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7565227870038968076&share_link_id=c43514a4-fbff-43e4-a818-0e1322c4bf1a&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb7360&social_share_type=5&enable_checksum=1" aria-label="TikTok"><img src="images/tiktok-brands-solid-full.svg" alt="TikTok"></a>
+          <a href="https://wa.me/254714663058" aria-label="WhatsApp"><img src="images/whatsapp-brands-solid-full.svg" alt="WhatsApp"></a>
+          <a href="https://www.facebook.com/share/16vszsjpMT/" aria-label="Facebook"><img src="images/facebook-brands-solid-full.svg" alt="Facebook"></a>
+        </div>
+      </div>
+      <div class="footer-column contact">
+        <h3>Get In Touch</h3>
+        <p>Email: <a href="mailto:info@borefashion.com">info@borefashion.com</a></p>
+        <p>WhatsApp: <a href="tel:+254714663058">+254714663058</a></p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2025 FashionHub. All rights reserved.</p>
+  </footer>
   <!-- ✅ Load JS after everything -->
   <script src="js/landing.js"></script>
 

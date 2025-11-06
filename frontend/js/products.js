@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const BACKEND_URL = 'https://house-of-bore-fashionhub.onrender.com'; // No /api
   const productGrid = document.getElementById('productGrid');
   const filterButtons = document.querySelectorAll('.filter-btn');
+  const searchInput = document.getElementById('searchInput'); // Get search input
+  const searchButton = document.getElementById('searchButton'); // Get search button
   let allProducts = [];
 
   async function fetchProducts() {
@@ -10,32 +12,67 @@ document.addEventListener('DOMContentLoaded', () => {
       const response = await fetch(`${BACKEND_URL}/api/products`, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Network response was not ok');
       allProducts = await response.json();
-      renderProducts(allProducts);
+
+      // Check for search query in URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const searchQuery = urlParams.get('search');
+
+      if (searchQuery) {
+        searchInput.value = searchQuery;
+        performSearch(); // Perform initial search if query exists
+      } else {
+        renderProducts(allProducts); // Otherwise, render all products
+      }
     } catch (error) {
       productGrid.innerHTML = '<p>Could not fetch products. Please try again later.</p>';
       console.error('Error fetching products:', error);
     }
   }
 
+  // --- Search Functionality ---
+  function performSearch() {
+    const searchTerm = searchInput.value.toLowerCase();
+    let productsToFilter = allProducts;
+
+    // If a category filter is active, apply search on filtered category
+    const activeCategoryBtn = document.querySelector('.filter-btn.active');
+    if (activeCategoryBtn && activeCategoryBtn.dataset.category !== 'all' && searchTerm) {
+      productsToFilter = allProducts.filter(product => product.category === activeCategoryBtn.dataset.category);
+    }
+
+    const filteredProducts = productsToFilter.filter(product =>
+      product.name.toLowerCase().includes(searchTerm) ||
+      product.description.toLowerCase().includes(searchTerm) ||
+      product.category.toLowerCase().includes(searchTerm)
+    );
+    renderProducts(filteredProducts);
+  }
+
   function renderProducts(productsToRender) {
     if (productsToRender.length === 0) {
-      productGrid.innerHTML = '<p>No products found in this category.</p>';
+      productGrid.innerHTML = '<p>No products found matching your criteria.</p>';
       return;
     }
 
     productGrid.innerHTML = productsToRender.map(product => `
       <div class="product-card">
-        <img src="${BACKEND_URL}/uploads/${product.image}" alt="${escapeHtml(product.name)}">
-        <h3>${escapeHtml(product.name)}</h3>
-        <p class="price">KES ${product.price.toLocaleString()}</p>
-        <button class="btn add-to-cart-btn" data-product-id="${product._id}">Add to Cart</button>
+        <a href="javascript:void(0);" class="add-to-cart-link" data-product-id="${product._id}" title="Add ${escapeHtml(product.name)} to cart">
+          <img src="${BACKEND_URL}/uploads/${product.image}" alt="${escapeHtml(product.name)}" loading="lazy">
+        </a>
+        <div class="product-card-content">
+          <h3>${escapeHtml(product.name)}</h3>
+          <p class="price">KES ${product.price.toLocaleString()}</p>
+          <button class="btn add-to-cart-btn" data-product-id="${product._id}">Add to Cart</button>
+        </div>
       </div>
     `).join('');
   }
 
   productGrid.addEventListener('click', (e) => {
-    if (e.target.classList.contains('add-to-cart-btn')) {
-      const productId = e.target.dataset.productId;
+    const target = e.target.closest('.add-to-cart-btn, .add-to-cart-link');
+    if (target) {
+      e.preventDefault();
+      const productId = target.dataset.productId;
       const product = allProducts.find(p => p._id === productId);
 
       if (product) {
@@ -48,6 +85,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
     }
+  });
+
+  searchButton.addEventListener('click', performSearch);
+  searchInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') performSearch();
   });
 
   filterButtons.forEach(button => {

@@ -3,39 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>House Of Bore FushionHub | Feedback</title>
-  <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/style.css">
-
-  
+  <title>Feedback - House of Bore</title>
+  <link rel="stylesheet" href="css/jumia-inspired.css">
 </head>
 <body>
-  <header>
-  <h1>HOUSE OF BORE FASHION HUB</h1>
-  <nav>
-   <a href="home.html">Home</a>
-   <a href="dashboard.html">Dashboard</a>
-      <a href="products.html">Shop</a> 
-   <a href="cart.html">🛒(<span id="cart-count">0</span>)</a>
-    <a href="about.html">About</a>
-    <a href="feedback.html">Feedback</a>
-  </nav>
- 
- </header>
+  <header class="main-header">
+    <div class="header-content">
+      <div class="hamburger" id="hamburger">&#9776;</div>
+      <a href="home.html" class="logo">HOUSE OF BORE</a>
+      <nav class="header-icons-right" id="header-icons-right">
+        <a href="dashboard.html" id="welcomeMessage" class="header-action-item">Account</a>
+        <a href="cart.html" class="cart-link header-action-item">🛒(<span id="cart-count">0</span>)</a>
+        <a href="#" id="logoutBtn" class="hidden header-action-item">Logout</a>
+      </nav>
+    </div>
+    <nav class="mobile-side-nav" id="mobile-side-nav">
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="feedback.html" class="active">Feedback</a></li>
+        <li><a href="return.html">Returns</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <main class="feedback-section">
-    <h1>We Value Your Feedback</h1>
-    <form id="feedbackForm">
-      <input type="text" id="name" placeholder="Your Name" required>
-      <input type="email" id="email" placeholder="Your Email" required>
-      <input type="text" id="subject" placeholder="Subject" required>
-      <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
-      <button type="submit" class="btn">Submit</button>
-      <p id="responseMsg"></p>
-    </form>
-    <p id="feedbackResponse"></p>
+  <main>
+    <section class="card-section" style="max-width: 700px; margin: 2rem auto;">
+      <h2>We Value Your Feedback</h2>
+      <form id="feedbackForm">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+        <label for="email">Your Email</label>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="Subject" required>
+        <label for="message">Your Message</label>
+        <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </section>
   </main>
-<footer>
+
+  <footer>
     <div class="footer-content">
       <div class="footer-column links">
         <h3>Quick Links</h3>
@@ -43,31 +53,31 @@
           <li><a href="home.html">Home</a></li>
           <li><a href="products.html">Shop</a></li>
           <li><a href="about.html">About</a></li>
-         <li><a href="terms.html">Terms</a></li>
+          <li><a href="terms.html">Terms</a></li>
           <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
-
       <div class="footer-column social">
         <h3>Follow Us</h3>
         <div class="social-icons">
           <a href="https://www.instagram.com/houseofbore.ke/?utm_source=qr&r=nametag" aria-label="Instagram"><img src="images/square-instagram-brands-solid-full.svg" alt="Instagram"></a>
           <a href="https://www.tiktok.com/@labanbore?_r=1&_d=eeiak4idaia17j&sec_uid=MS4wLjABAAAAdJeck6hcFAoCAlurLYT_QcLwd4H0OzAGLETMoEhQjeojdhmEJLabrX3651SQseWD&share_author_id=7289060357144986629&sharer_language=en&source=h5_m&u_code=eae1db1ii55g89&timestamp=1761642948&user_id=7289060357144986629&sec_user_id=MS4wLjABAAAAdJeck6hcFAoCAlurLYT_QcLwd4H0OzAGLETMoEhQjeojdhmEJLabrX3651SQseWD&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7565227870038968076&share_link_id=c43514a4-fbff-43e4-a818-0e1322c4bf1a&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb7360&social_share_type=5&enable_checksum=1" aria-label="TikTok"><img src="images/tiktok-brands-solid-full.svg" alt="TikTok"></a>
           <a href="https://wa.me/254714663058" aria-label="WhatsApp"><img src="images/whatsapp-brands-solid-full.svg" alt="WhatsApp"></a>
-          <a href="https://www.facebook.com/share/16vszsjpMT/" aria-label="Facebook"><img src="images/whatsapp-brands-solid-full.svg" alt="Facebook"></a>
+          <a href="https://www.facebook.com/share/16vszsjpMT/" aria-label="Facebook"><img src="images/facebook-brands-solid-full.svg" alt="Facebook"></a>
         </div>
       </div>
-
-      <div  class="footer-column contact">
+      <div class="footer-column contact">
         <h3>Get In Touch</h3>
         <p>Email: <a href="mailto:info@borefashion.com">info@borefashion.com</a></p>
         <p>WhatsApp: <a href="tel:+254714663058">+254714663058</a></p>
       </div>
     </div>
-  <p class="copyright">&copy; 2025 FashionHub. All rights reserved.</p>
- </footer>
-  <script src="js/feedback.js"></script>
-  <div id="toast"></div>
+    <p class="copyright">&copy; 2025 FashionHub. All rights reserved.</p>
+  </footer>
 
+  <div id="toast"></div>
+  <script src="js/cart.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/feedback.js"></script>
 </body>
 </html>

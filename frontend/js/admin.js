@@ -275,15 +275,79 @@ function makeProductRow(p, index) {
   return `
     <tr data-id="${p._id}">
       <td>${index + 1}</td>
-      <td><img src="${BACKEND_URL}/uploads/${p.image}" alt="${escapeHtml(p.name)}" width="50" /></td>
-      <td>${escapeHtml(p.name)}</td>
-      <td>${escapeHtml(p.category)}</td>
-      <td>${p.price}</td>
-      <td>
+      <td><img src="${BACKEND_URL}/uploads/${p.image}" alt="${escapeHtml(p.name)}" width="50" loading="lazy" /></td>
+      <td id="name-${p._id}">${escapeHtml(p.name)}</td>
+      <td id="category-${p._id}">${escapeHtml(p.category)}</td>
+      <td id="price-${p._id}">${p.price}</td>
+      <td id="actions-${p._id}">
+        <button class="btn-small btn-edit" onclick="toggleEditState('${p._id}')">Edit</button>
         <button class="btn-small btn-reject" onclick="deleteProduct('${p._id}')">Delete</button>
       </td>
     </tr>
   `;
+}
+
+function toggleEditState(productId) {
+  const nameCell = document.getElementById(`name-${productId}`);
+  const priceCell = document.getElementById(`price-${productId}`);
+  const actionsCell = document.getElementById(`actions-${productId}`);
+
+  // Store original values in case of cancellation
+  const originalName = nameCell.textContent;
+  const originalPrice = priceCell.textContent;
+
+  // Create input fields
+  nameCell.innerHTML = `<input type="text" id="edit-name-${productId}" value="${originalName}" class="form-control">`;
+  priceCell.innerHTML = `<input type="number" id="edit-price-${productId}" value="${originalPrice}" class="form-control">`;
+
+  // Update buttons
+  actionsCell.innerHTML = `
+    <button class="btn-small btn-approve" onclick="saveProduct('${productId}')">Save</button>
+    <button class="btn-small btn-cancel" onclick="cancelEdit('${productId}', '${escapeHtml(originalName)}', '${originalPrice}')">Cancel</button>
+  `;
+}
+
+function cancelEdit(productId, originalName, originalPrice) {
+  const nameCell = document.getElementById(`name-${productId}`);
+  const priceCell = document.getElementById(`price-${productId}`);
+  const actionsCell = document.getElementById(`actions-${productId}`);
+
+  nameCell.innerHTML = originalName;
+  priceCell.innerHTML = originalPrice;
+
+  actionsCell.innerHTML = `
+    <button class="btn-small btn-edit" onclick="toggleEditState('${productId}')">Edit</button>
+    <button class="btn-small btn-reject" onclick="deleteProduct('${productId}')">Delete</button>
+  `;
+}
+
+async function saveProduct(productId) {
+  const newName = document.getElementById(`edit-name-${productId}`).value;
+  const newPrice = document.getElementById(`edit-price-${productId}`).value;
+
+  if (!newName || !newPrice) {
+    showToast('Name and price cannot be empty.', true);
+    return;
+  }
+
+  try {
+    const res = await authFetch(`${BACKEND_URL}/api/products/${productId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: newName, price: newPrice }),
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json();
+      throw new Error(errorData.message || 'Failed to update product');
+    }
+
+    showToast('Product updated successfully!');
+    await loadProducts(); // Refresh the product list to show updated values
+  } catch (err) {
+    showToast(`Error: ${err.message}`, true);
+    console.error("Update product error:", err);
+  }
 }
 
 async function handleAddProduct(e) {

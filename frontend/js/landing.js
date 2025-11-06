@@ -11,13 +11,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Form Switching Logic ---
    const showSignUp = () => {
-    signInForm.classList.add('hidden');
-    signUpForm.classList.remove('hidden');
+    signInForm.style.display = 'none';
+    signUpForm.style.display = 'block';
   }; 
 
   const showSignIn = () => {
-    signUpForm.classList.add('hidden');
-    signInForm.classList.remove('hidden');
+    signUpForm.style.display = 'none';
+    signInForm.style.display = 'block';
   };
 
   showSignInBtn.addEventListener('click', showSignIn);
@@ -88,8 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const response = await fetch(`${BACKEND_URL}/api/products`);
       if (!response.ok) throw new Error('Network response was not ok');
       const allProducts = await response.json();
-      // Display the first 4 products as featured
-      renderProducts(allProducts.slice(0, 4));
+      renderProducts(allProducts); // Display all fetched products
     } catch (error) {
       featuredProductsGrid.innerHTML = '<p>Could not fetch products.</p>';
       console.error('Error fetching products:', error);
@@ -103,9 +102,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     featuredProductsGrid.innerHTML = products.map(product => `
       <div class="product-card">
-        <img src="${BACKEND_URL}/uploads/${product.image}" alt="${escapeHtml(product.name)}">
-        <h3>${escapeHtml(product.name)}</h3>
-        <p class="price">KES ${product.price.toLocaleString()}</p>
+        <a href="#authSection" title="Sign in to shop this item">
+          <img src="${BACKEND_URL}/uploads/${product.image}" alt="${escapeHtml(product.name)}" loading="lazy">
+        </a>
+        <div class="product-card-content">
+          <h3>${escapeHtml(product.name)}</h3>
+          <p class="price">KES ${product.price.toLocaleString()}</p>
+          <a href="#authSection" class="btn">Sign In to Shop</a>
+        </div>
       </div>
     `).join('');
   }

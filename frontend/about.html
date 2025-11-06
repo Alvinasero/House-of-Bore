@@ -1,108 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About Us - Bore-Fashion</title>
-    <link rel="stylesheet" href="css/home.css" />
-    <link rel="stylesheet" href="css/style.css" />
-    <style>
-        .about-container {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-            text-align: left;
-        }
-        .about-container .section-title {
-            text-align: center;
-        }
-        .about-section {
-            margin-bottom: 2.5rem;
-        }
-        .about-section h3 {
-            font-size: 1.5rem;
-            color: var(--primary-color, #ff9900);
-            margin-bottom: 1rem;
-            border-bottom: 2px solid var(--secondary-color, #e68a00);
-            padding-bottom: 0.5rem;
-            display: inline-block;
-        }
-        .about-section p {
-            line-height: 1.8;
-            color: #555;
-        }
-        .values-list {
-            list-style: none;
-            padding: 0;
-        }
-        .values-list li {
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-        }
-        .values-list strong {
-            color: var(--primary-color, #ff9900);
-        }
-        .about-hero {
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
-            padding: 4rem 1rem;
-            text-align: center;
-            color: var(--white, #fff);
-            margin-bottom: 3rem;
-        }
-        .about-hero h2 {
-            color: var(--white, #fff);
-            font-size: 2.5rem;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - House of Bore</title>
+  <link rel="stylesheet" href="css/jumia-inspired.css" />
 </head>
 <body>
-    <header>
-        <h1>HOUSE OF BORE FASHION HUB</h1>
-        <nav>
-            <a href="home.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="products.html">Shop</a>
-            <a href="cart.html">🛒(<span id="cart-count">0</span>)</a>
-            <a href="about.html" class="active">About</a>
-            <a href="feedback.html">Feedback</a>
+  <header class="main-header">
+    <div class="header-content">
+      <div class="hamburger" id="hamburger">&#9776;</div>
+      <a href="home.html" class="logo">HOUSE OF BORE</a>
+      <nav class="header-icons-right" id="header-icons-right">
+        <a href="dashboard.html" id="welcomeMessage" class="header-action-item">Account</a>
+        <a href="cart.html" class="cart-link header-action-item">🛒(<span id="cart-count">0</span>)</a>
+        <a href="#" id="logoutBtn" class="hidden header-action-item">Logout</a>
+      </nav>
+    </div>
+    <nav class="mobile-side-nav" id="mobile-side-nav">
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="return.html">Returns</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+
+      </ul>
     </nav>
-        <div id="welcomeMessage" class="welcome-message"></div>
-        <button id="logoutBtn" class="btn-logout hidden">Logout</button>
-    </header>
+  </header>
 
-    <main>
-        <div class="about-hero">
-            <h2>Our Story: Weaving Kenyan Style</h2>
-        </div>
+  <main>
+    <section class="hero" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;">
+      <h2>Our Story: Weaving Kenyan Style</h2>
+    </section>
 
-        <div class="about-container">
-            <div class="about-section">
-                <h3>Welcome to the House of Bore</h3>
-                <p>
-                    Born from a passion for vibrant local culture and contemporary style, House of Bore Fashion Hub is more than just an online store—it's a celebration of Kenyan creativity. Founded in Bungoma, Kenya, our mission is to bring you trendy, affordable, and comfortable fashion that tells a story. We believe that style should be accessible to everyone, without compromising on quality or authenticity.
-                </p>
-            </div>
+    <section class="card-section">
+      <h2>Welcome to the House of Bore</h2>
+      <p>
+        Born from a passion for vibrant local culture and contemporary style, House of Bore Fashion Hub is more than just an online store—it's a celebration of Kenyan creativity. Founded in Bungoma, Kenya, our mission is to bring you trendy, affordable, and comfortable fashion that tells a story. We believe that style should be accessible to everyone, without compromising on quality or authenticity.
+      </p>
+    </section>
 
-            <div class="about-section">
-                <h3>Our Mission</h3>
-                <p>
-                    Our goal is to be your go-to destination for modern Kenyan fashion. We carefully curate our collections—from menswear and womenswear to shoes and bags—to ensure each piece reflects the dynamic spirit of our culture while fitting seamlessly into your everyday life. We are committed to empowering local style and making you feel confident and comfortable in what you wear.
-                </p>
-            </div>
+    <section class="card-section">
+      <h2>Our Mission</h2>
+      <p>
+        Our goal is to be your go-to destination for modern Kenyan fashion. We carefully curate our collections—from menswear and womenswear to shoes and bags—to ensure each piece reflects the dynamic spirit of our culture while fitting seamlessly into your everyday life. We are committed to empowering local style and making you feel confident and comfortable in what you wear.
+      </p>
+    </section>
 
-            <div class="about-section">
-                <h3>Our Values</h3>
-                <ul class="values-list">
-                    <li><strong>Authenticity:</strong> We celebrate genuine Kenyan design and craftsmanship.</li>
-                    <li><strong>Quality:</strong> We select high-quality materials to create pieces that last.</li>
-                    <li><strong>Affordability:</strong> We believe great style shouldn't break the bank.</li>
-                    <li><strong>Customer Joy:</strong> Your happiness is our top priority. We're dedicated to providing an exceptional shopping experience.</li>
-                </ul>
-            </div>
-        </div>
-    </main>
+    <section class="card-section">
+      <h2>Our Values</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li style="margin-bottom: 1rem;"><strong>Authenticity:</strong> We celebrate genuine Kenyan design and craftsmanship.</li>
+        <li style="margin-bottom: 1rem;"><strong>Quality:</strong> We select high-quality materials to create pieces that last.</li>
+        <li style="margin-bottom: 1rem;"><strong>Affordability:</strong> We believe great style shouldn't break the bank.</li>
+        <li style="margin-bottom: 1rem;"><strong>Customer Joy:</strong> Your happiness is our top priority. We're dedicated to providing an exceptional shopping experience.</li>
+      </ul>
+    </section>
+  </main>
 
-    <footer>
+  <footer>
     <div class="footer-content">
       <div class="footer-column links">
         <h3>Quick Links</h3>
@@ -121,7 +79,7 @@
           <a href="https://www.instagram.com/houseofbore.ke/?utm_source=qr&r=nametag" aria-label="Instagram"><img src="images/square-instagram-brands-solid-full.svg" alt="Instagram"></a>
           <a href="https://www.tiktok.com/@labanbore?_r=1&_d=eeiak4idaia17j&sec_uid=MS4wLjABAAAAdJeck6hcFAoCAlurLYT_QcLwd4H0OzAGLETMoEhQjeojdhmEJLabrX3651SQseWD&share_author_id=7289060357144986629&sharer_language=en&source=h5_m&u_code=eae1db1ii55g89&timestamp=1761642948&user_id=7289060357144986629&sec_user_id=MS4wLjABAAAAdJeck6hcFAoCAlurLYT_QcLwd4H0OzAGLETMoEhQjeojdhmEJLabrX3651SQseWD&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7565227870038968076&share_link_id=c43514a4-fbff-43e4-a818-0e1322c4bf1a&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb7360&social_share_type=5&enable_checksum=1" aria-label="TikTok"><img src="images/tiktok-brands-solid-full.svg" alt="TikTok"></a>
           <a href="https://wa.me/254714663058" aria-label="WhatsApp"><img src="images/whatsapp-brands-solid-full.svg" alt="WhatsApp"></a>
-          <a href="https://www.facebook.com/share/16vszsjpMT/" aria-label="Facebook"><img src="images/whatsapp-brands-solid-full.svg" alt="Facebook"></a>
+          <a href="https://www.facebook.com/share/16vszsjpMT/" aria-label="Facebook"><img src="images/facebook-brands-solid-full.svg" alt="Facebook"></a>
         </div>
       </div>
 
@@ -131,9 +89,11 @@
         <p>WhatsApp: <a href="tel:+254714663058">+254714663058</a></p>
       </div>
     </div>
-  <p class="copyright">&copy; 2025 FashionHub. All rights reserved.</p>
- </footer>
- <script src="js/cart.js"></script>
- <script src="js/home.js"></script>
+    <p class="copyright">&copy; 2025 FashionHub. All rights reserved.</p>
+  </footer>
+
+  <div id="toast"></div>
+  <script src="js/cart.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

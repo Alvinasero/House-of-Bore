@@ -4,57 +4,67 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Return a Product - House of Bore</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/jumia-inspired.css" />
 </head>
 <body>
-  <header>
-    <h1>HOUSE OF BORE FASHION HUB</h1>
-    <nav>
-      <a href="home.html">Home</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="products.html">Shop</a>
-      <a href="cart.html">🛒(<span id="cart-count">0</span>)</a>
-      <a href="about.html">About</a>
+  <header class="main-header">
+    <div class="header-content">
+      <div class="hamburger" id="hamburger">&#9776;</div>
+      <a href="home.html" class="logo">HOUSE OF BORE</a>
+      <nav class="header-icons-right" id="header-icons-right">
+        <a href="dashboard.html" id="welcomeMessage" class="header-action-item">Account</a>
+        <a href="cart.html" class="cart-link header-action-item">🛒(<span id="cart-count">0</span>)</a>
+        <a href="#" id="logoutBtn" class="hidden header-action-item">Logout</a>
+      </nav>
+    </div>
+    <nav class="mobile-side-nav" id="mobile-side-nav">
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="return.html" class="active">Returns</a></li>
+      </ul>
     </nav>
-    <div id="welcomeMessage" class="welcome-message"></div>
-    <button id="logoutBtn" class="btn-logout hidden">Logout</button>
   </header>
 
-  <main class="return-section">
-    <h1>Return a Product</h1>
-    <p>If the product you received is not what you ordered, please fill in the form below. We’ll process your return within 48 hours.</p>
+  <main>
+    <section class="card-section" style="max-width: 700px; margin: 2rem auto;">
+      <h2>Return a Product</h2>
+      <p style="margin-bottom: 1.5rem;">If the product you received is not what you ordered, please fill in the form below. We’ll process your return within 48 hours.</p>
 
-    <form id="returnForm" enctype="multipart/form-data">
-      <label for="orderId">Order ID:</label>
-      <input type="text" id="orderId" placeholder="Enter your order ID" required />
+      <form id="returnForm" enctype="multipart/form-data">
+        <label for="orderId">Order ID:</label>
+        <input type="text" id="orderId" placeholder="Enter your order ID" required />
 
-      <label for="name">Your Name:</label>
-      <input type="text" id="name" placeholder="John Doe" required />
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" placeholder="Your name (auto-filled)" required readonly />
 
-      <label for="email">Email:</label>
-      <input type="email" id="email" placeholder="you@example.com" required />
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Your email (auto-filled)" required readonly />
 
-      <label for="phone">Phone:</label>
-      <input type="text" id="phone" placeholder="07XXXXXXXX" required />
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" placeholder="07XXXXXXXX" required />
 
-      <label for="reason">Reason for Return:</label>
-      <textarea id="reason" rows="4" placeholder="Explain the issue..." required></textarea>
+        <label for="reason">Reason for Return:</label>
+        <textarea id="reason" rows="4" placeholder="Explain the issue..." required></textarea>
 
-      <label for="image">Upload Photo (optional):</label>
-      <input type="file" id="image" accept="image/*" />
+        <label for="image">Upload Photo (optional):</label>
+        <input type="file" id="image" accept="image/*" />
 
-      <button type="submit" class="btn">Submit Return Request</button>
-    </form>
-
-    <p id="returnResponse"></p>
+        <button type="submit" class="btn">Submit Return Request</button>
+      </form>
+    </section>
   </main>
 
   <footer>
-    <p>© 2025 ShopEase | All Rights Reserved</p>
+    <div class="footer-content">
+      <!-- You can copy the full footer from home.html here -->
+    </div>
+    <p class="copyright">&copy; 2025 FashionHub. All rights reserved.</p>
   </footer>
-<div id="toast"></div>
 
+  <div id="toast" class="toast"></div>
   <script src="js/cart.js"></script>
   <script src="js/home.js"></script>
   <script src="js/return.js"></script>

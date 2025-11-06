@@ -1,96 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Bore-Fashion</title>
- <link rel="stylesheet" href="css/style.css" />
- <link rel="stylesheet" href="css/home.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House of Bore - Inspired by Jumia</title>
+  <link rel="stylesheet" href="css/jumia-inspired.css" />
 </head>
 <body>
- 
- <header>
-  <h1>HOUSE OF BORE FASHION HUB</h1>
-  <nav>
-   <a href="home.html">Home</a>
-   <a href="dashboard.html">Dashboard</a>
-      <a href="products.html">Shop</a> 
-   <a href="cart.html">🛒(<span id="cart-count">0</span>)</a>
-    <a href="about.html">About</a>
-    <a href="feedback.html">Feedback</a>
-  </nav>
-  <div id="welcomeMessage" class="welcome-message"></div>
-  <button id="logoutBtn" class="btn-logout hidden">Logout</button>
- </header>
-
- <section class="hero">
-  <h2>Trendy. Affordable. Comfortable.<br>Kenyan Fashion</h2>
-  
- </section>
-
-  <section id="category-preview" class="category-preview">
-    <h2>Shop By Category</h2>
-    <div class="category-grid">
-      <a href="products.html?category=men" class="category-card men">
-        <h3>Men</h3>
-        <p>Explore all menswear</p>
-      </a>
-      <a href="products.html?category=women" class="category-card women">
-        <h3>Women</h3>
-        <p>View the latest trends</p>
-      </a>
-      <a href="products.html?category=shoes" class="category-card shoes">
-        <h3>Shoes</h3>
-        <p>Step up your style</p>
-      </a>
-      <a href="products.html?category=bags" class="category-card bags">
-        <h3>Bags</h3>
-        <p>Find your perfect accessory</p>
-      </a>
+  <header class="main-header">
+    <div class="header-content">
+      <div class="hamburger" id="hamburger">&#9776;</div>
+      <a href="home.html" class="logo">HOUSE OF BORE</a>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search products, brands and categories" />
+        <button id="searchButton">Search</button>
+      </div>
+      <nav class="header-icons-right" id="header-icons-right">
+        <a href="dashboard.html" id="welcomeMessage" class="header-action-item">Account</a>
+        <a href="cart.html" class="cart-link header-action-item">🛒(<span id="cart-count">0</span>)</a>
+        <a href="#" id="logoutBtn" class="hidden header-action-item">Logout</a>
+      </nav>
     </div>
-  </section>
+    <!-- This will be the actual mobile navigation menu, hidden on desktop -->
+    <nav class="mobile-side-nav" id="mobile-side-nav">
+      <ul>
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="return.html">Returns</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <!-- === FEATURED PRODUCTS SECTION === -->
-  <section id="featured-products" class="featured-products">
-    <h2>Featured Products</h2>
-    <div class="product-grid" id="featuredProducts"></div>
-  </section>
 
-   <footer>
+  <main>
+    <section class="hero">
+      <h2>Trendy. Affordable. Comfortable.<br>Kenyan Fashion</h2>
+    </section>
+
+    <section class="card-section">
+      <h2>Featured Products</h2>
+      <div class="product-grid" id="featuredProducts">
+        <!-- Products will be loaded here by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
     <div class="footer-content">
       <div class="footer-column links">
         <h3>Quick Links</h3>
         <ul>
           <li><a href="home.html">Home</a></li>
-          <li><a href="#category-preview">Shop</a></li>
+          <li><a href="products.html">Shop</a></li>
           <li><a href="about.html">About</a></li>
-         <li><a href="terms.html">Terms</a></li>
+          <li><a href="terms.html">Terms</a></li>
           <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
-
       <div class="footer-column social">
         <h3>Follow Us</h3>
         <div class="social-icons">
           <a href="https://www.instagram.com/houseofbore.ke/?utm_source=qr&r=nametag" aria-label="Instagram"><img src="images/square-instagram-brands-solid-full.svg" alt="Instagram"></a>
           <a href="https://www.tiktok.com/@labanbore?_r=1&_d=eeiak4idaia17j&sec_uid=MS4wLjABAAAAdJeck6hcFAoCAlurLYT_QcLwd4H0OzAGLETMoEhQjeojdhmEJLabrX3651SQseWD&share_author_id=7289060357144986629&sharer_language=en&source=h5_m&u_code=eae1db1ii55g89&timestamp=1761642948&user_id=7289060357144986629&sec_user_id=MS4wLjABAAAAdJeck6hcFAoCAlurLYT_QcLwd4H0OzAGLETMoEhQjeojdhmEJLabrX3651SQseWD&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7565227870038968076&share_link_id=c43514a4-fbff-43e4-a818-0e1322c4bf1a&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb7360&social_share_type=5&enable_checksum=1" aria-label="TikTok"><img src="images/tiktok-brands-solid-full.svg" alt="TikTok"></a>
           <a href="https://wa.me/254714663058" aria-label="WhatsApp"><img src="images/whatsapp-brands-solid-full.svg" alt="WhatsApp"></a>
-         <a href="https://www.facebook.com/share/16vszsjpMT/" aria-label="Facebook"><img src="images/facebook-brands-solid-full.svg" alt="Facebook"></a>
-
+          <a href="https://www.facebook.com/share/16vszsjpMT/" aria-label="Facebook"><img src="images/facebook-brands-solid-full.svg" alt="Facebook"></a>
         </div>
       </div>
-
-      <div  class="footer-column contact">
+      <div class="footer-column contact">
         <h3>Get In Touch</h3>
         <p>Email: <a href="mailto:info@borefashion.com">info@borefashion.com</a></p>
         <p>WhatsApp: <a href="tel:+254714663058">+254714663058</a></p>
-     
+      </div>
     </div>
-    </div>
-  <p class="copyright">&copy; 2025 FashionHub. All rights reserved.</p>
- </footer>
-   <div id="toast" class="toast"></div>
- <script src="js/cart.js"></script>
- <script src="js/home.js"></script>
+    <p class="copyright">&copy; 2025 FashionHub. All rights reserved.</p>
+  </footer>
+  <div id="toast" class="toast"></div>
+  <script src="js/cart.js"></script>
+  <script src="js/home.js"></script>
+  
+
 </body>
 </html>

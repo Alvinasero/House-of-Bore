@@ -4,31 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your Cart - House of Bore</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/jumia-inspired.css">
 </head>
 <body>
-  <header>
-    <h1>HOUSE OF BORE FASHION HUB</h1>
-    <nav>
-      <a href="home.html">Home</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="products.html">Shop</a>
-      <a href="cart.html" class="active">🛒(<span id="cart-count">0</span>)</a>
-      <a href="about.html">About</a>
-      <a href="feedback.html">Feedback</a>
+  <header class="main-header">
+    <div class="header-content">
+      <div class="hamburger" id="hamburger">&#9776;</div>
+      <a href="home.html" class="logo">HOUSE OF BORE</a>
+      <div class="search-bar">
+        <input type="text" placeholder="Search products, brands and categories" />
+        <button>Search</button>
+      </div>
+      <nav class="header-icons-right" id="header-icons-right">
+        <a href="dashboard.html" id="welcomeMessage" class="header-action-item">Account</a>
+        <a href="cart.html" class="cart-link header-action-item">🛒 Cart (<span id="cart-count">0</span>)</a>
+        <a href="#" id="logoutBtn" class="hidden header-action-item">Logout</a>
+      </nav>
+    </div>
+    <nav class="mobile-side-nav" id="mobile-side-nav">
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="cart.html" class="active">Cart</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+
+      </ul>
     </nav>
-    <div id="welcomeMessage" class="welcome-message"></div>
-    <button id="logoutBtn" class="btn-logout hidden">Logout</button>
   </header>
 
-  <main class="cart-section">
-    <h1>Your Cart</h1>
-    <div id="cartItems"></div>
-    <h3>Total: KES <span id="totalAmount">0</span></h3>
-    <a href="checkout.html" class="btn">Proceed to Checkout</a>
+  <main>
+    <section class="card-section">
+      <h2>Your Shopping Cart</h2>
+      <div id="cartItems">
+        <!-- Cart items will be rendered here by cart.js -->
+      </div>
+      <div style="text-align: right; margin-top: 1.5rem;">
+        <h3>Total: KES <span id="totalAmount">0</span></h3>
+        <a href="checkout.html" class="btn" style="margin-top: 1rem;">Proceed to Checkout</a>
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <div class="footer-content">
+      <!-- Footer content from home.html can be pasted here -->
+    </div>
+    <p class="copyright">&copy; 2025 FashionHub. All rights reserved.</p>
+  </footer>
+
+  <div id="toast"></div>
   <script src="js/home.js"></script>
   <script src="js/cart.js"></script>
 </body>

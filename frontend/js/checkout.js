@@ -54,15 +54,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await res.json();
 
             if (!res.ok) {
-                throw new Error(data.error || data.message || 'Failed to initiate payment.');
+                throw new Error(data.error || data.message || 'Failed to initiate payment. Please try again.');
             }
 
             // Payment initiated successfully
-            paymentStatus.textContent = 'Payment request sent! Please complete the transaction on your phone. We will redirect you upon confirmation.';
+            paymentStatus.textContent = 'Payment request sent! Please complete the transaction on your phone. We are waiting for confirmation...';
             paymentStatus.style.color = 'green';
 
-            // Clear the cart
-            localStorage.removeItem('shopease_cart');
+            // --- START POLLING FOR PAYMENT STATUS ---
+            pollForPaymentStatus(data.checkoutRequestId);
 
         } catch (error) {
             paymentStatus.textContent = `Error: ${error.message}`;
@@ -70,4 +70,37 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Checkout error:', error);
         }
     });
+
+    // --- POLLING FUNCTION ---
+    function pollForPaymentStatus(checkoutRequestId) {
+        const interval = setInterval(async () => {
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/payments/status/${checkoutRequestId}`);
+                if (!res.ok) {
+                    // Stop polling on server error
+                    clearInterval(interval);
+                    return;
+                }
+
+                const data = await res.json();
+
+                if (data.status === 'completed') {
+                    clearInterval(interval);
+                    paymentStatus.textContent = 'Payment confirmed! Redirecting to your dashboard...';
+                    localStorage.removeItem('shopease_cart'); // Clear cart ON SUCCESS
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html'; // Redirect to dashboard
+                    }, 2000); // Wait 2 seconds before redirecting
+                } else if (data.status === 'failed') {
+                    clearInterval(interval);
+                    paymentStatus.textContent = 'Payment failed or was cancelled. Please try again.';
+                    paymentStatus.style.color = 'red';
+                }
+                // If status is 'pending' or 'not_found', the loop will just continue
+            } catch (error) {
+                console.error('Polling error:', error);
+                clearInterval(interval); // Stop on network error
+            }
+        }, 3000); // Poll every 3 seconds
+    }
 });

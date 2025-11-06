@@ -56,14 +56,14 @@ function renderCart() {
     return;
   }
   container.innerHTML = cart.map(item => `
-    <div class="product-card" style="display:flex;gap:12px;align-items:center;">
-      <img src="${item.image || 'images/placeholder.png'}" alt="" style="width:80px;height:80px;border-radius:6px;object-fit:cover;">
+    <div class="cart-item">
+      <img src="${item.image || 'images/placeholder.png'}" alt="${item.name}">
       <div style="flex:1;">
         <h4>${item.name}</h4>
-        <p>KES ${item.price} x <input type="number" min="1" value="${item.qty}" onchange="updateQty('${item.id}', parseInt(this.value))" style="width:70px"></p>
+        <p>KES ${item.price.toLocaleString()} x <input type="number" min="1" value="${item.qty}" onchange="updateQty('${item.id}', parseInt(this.value))" style="width:70px"></p>
       </div>
       <div>
-        <button class="btn" onclick="removeFromCart('${item.id}')">Remove</button>
+        <button class="btn" style="background-color: var(--danger-color);" onclick="removeFromCart('${item.id}')">Remove</button>
       </div>
     </div>
   `).join("");

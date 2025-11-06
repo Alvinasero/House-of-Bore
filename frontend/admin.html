@@ -3,184 +3,134 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>ShopEase Admin</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <style>
-    .admin-container { max-width:1100px; margin:30px auto; padding:20px; }
-    .admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
-    .admin-header h1 { font-size: 24px; }
-    .admin-header .admin-info { text-align: right; }
-    .admin-header .admin-info #adminName { font-weight: bold; }
-
-    section { background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.07); margin-bottom: 25px;overflow-x: auto;  }
-    section h2 { margin-top:0; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px; }
-
-    table { width:100%; border-collapse:collapse; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
-    th, td { padding:10px 12px; border-bottom:1px solid #eee; text-align:left; font-size:14px; }
-    th { background:#fafafa; }
-    td img { max-width: 50px; border-radius: 4px; }
-
-    .status { padding:6px 10px; border-radius:6px; font-weight:600; }
-    .pending { background:#fff6e6; color:#aa6a00; }
-    .approved { background:#e6fff0; color:#00804a; }
-    .rejected { background:#ffe6e6; color:#b30000; }
-
-    .btn-small { padding:6px 8px; border-radius:6px; cursor:pointer; border:none; font-weight:600; }
-    .btn-approve { background:#00804a; color:white; }
-    .btn-reject { background:#b30000; color:white; }
-    .btn-refund { background:#0057b7; color:white; }
-
-    #addProductForm { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end; }
-    #addProductForm input, #addProductForm select { width: 100%; }
-    #addProductForm .btn { grid-column: 1 / -1; }
-
-    #toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background-color: #333;
-      color: white;
-      padding: 15px 20px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      transform: translateY(150%);
-      transition: transform 0.5s ease-in-out;
-      z-index: 1000;
-    }
-    #toast.show { transform: translateY(0); }
-    #toast.error { background-color: #d9534f; }
-
-    /* Custom Confirmation Modal */
-    .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-    }
-    .modal-content {
-      background: white;
-      padding: 25px;
-      border-radius: 8px;
-      text-align: center;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    }
-    .modal-content p { margin-bottom: 20px; }
-    .modal-actions { display: flex; gap: 10px; justify-content: center; }
-    .modal-actions .btn { min-width: 100px; }
-    .modal-actions .btn-cancel { background-color: #6c757d; }
-    .modal-actions .btn-cancel:hover { background-color: #5a6268; }
-  </style>
+  <title>Admin - House of Bore</title>
+  <link rel="stylesheet" href="css/jumia-inspired.css" />
 </head>
 <body>
-  <div class="admin-container">
-    <div class="admin-header">
-      <h1>Admin Dashboard</h1>
-      <div class="admin-info">
-        <span id="adminName">Admin</span><br/>
-        <button id="logoutBtn" class="btn-small btn-reject">Logout</button>
+  <header class="main-header">
+    <div class="header-content">
+      <a href="admin.html" class="logo">ADMIN PANEL</a>
+      <div class="admin-header-info">
+        <span id="adminName">Admin</span>
+        <button id="logoutBtn" class="btn btn-small" style="background-color: var(--danger-color);">Logout</button>
       </div>
     </div>
+  </header>
 
-    <section class="add-product">
+  <main>
+    <section class="card-section">
       <h2>Add New Product</h2>
       <form id="addProductForm">
-        <input type="text" id="productName" name="name" placeholder="Product Name" required />
-        <input type="number" id="productPrice" name="price" placeholder="Price (KES)" required />
-        <textarea id="productDescription" name="description" placeholder="Product Description" rows="3"></textarea>
-        <select id="productCategory" name="category" required>
-          <option value="">Select Category</option>
-          <option value="men">Men</option>
-          <option value="women">Women</option>
-          <option value="shoes">Shoes</option>
-          <option value="bags">Bags</option>
-        </select>
-        <input type="file" id="productImage" name="image" accept="image/*" required />
+        <div>
+          <label for="productName">Product Name</label>
+          <input type="text" id="productName" name="name" placeholder="Product Name" required />
+        </div>
+        <div>
+          <label for="productPrice">Price (KES)</label>
+          <input type="number" id="productPrice" name="price" placeholder="Price (KES)" required />
+        </div>
+        <div>
+          <label for="productDescription">Description</label>
+          <textarea id="productDescription" name="description" placeholder="Product Description" rows="3"></textarea>
+        </div>
+        <div>
+          <label for="productCategory">Category</label>
+          <select id="productCategory" name="category" required>
+            <option value="">Select Category</option>
+            <option value="men">Men</option>
+            <option value="women">Women</option>
+            <option value="shoes">Shoes</option>
+            <option value="bags">Bags</option>
+          </select>
+        </div>
+        <div>
+          <label for="productImage">Image</label>
+          <input type="file" id="productImage" name="image" accept="image/*" required />
+        </div>
         <button type="submit" class="btn">Add Product</button>
       </form>
     </section>
 
-    <section class="product-list">
+    <section class="card-section">
       <h2>All Products</h2>
-      <table id="adminTable">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Preview</th>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="productTableBody"></tbody>
-      </table>
-    </section>
-
-    <div class="admin-header">
-      <h2>Returns & Orders Management</h2>
-      <div>
-        <button id="refreshBtn" class="btn">Refresh</button>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Preview</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
       </div>
-    </div>
+    </section>
 
-    <section>
+    <section class="card-section">
       <h2>Return Requests</h2>
-      <table id="returnsTable">
-        <thead>
-          <tr>
-            <th>Order ID</th>
-            <th>Customer</th>
-            <th>Phone / Email</th>
-            <th>Reason</th>
-            <th>Proof</th>
-            <th>Status</th>
-            <th>Requested</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <button id="refreshBtn" class="btn" style="margin-bottom: 1rem;">Refresh All Data</button>
+      <div style="overflow-x: auto;">
+        <table id="returnsTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Phone / Email</th>
+              <th>Reason</th>
+              <th>Proof</th>
+              <th>Status</th>
+              <th>Requested</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
 
-    <section>
+    <section class="card-section">
       <h2>User Feedback</h2>
-      <table id="feedbackTable">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>From</th>
-            <th>Email</th>
-            <th>Subject</th>
-            <th>Message</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-        </tbody>
-      </table>
+      <div style="overflow-x: auto;">
+        <table id="feedbackTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>From</th>
+              <th>Email</th>
+              <th>Subject</th>
+              <th>Message</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
 
-    <section>
+    <section class="card-section">
       <h2>Recent Orders</h2>
-      <table id="ordersTable">
-        <thead>
-          <tr>
-            <th>Order ID</th>
-            <th>Customer</th>
-            <th>Items</th>
-            <th>Total (KES)</th>
-            <th>Payment Tx</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <div style="overflow-x: auto;">
+        <table id="ordersTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total (KES)</th>
+              <th>Payment Tx</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
-  </div>
+  </main>
 
   <div id="toast"></div>
 
@@ -189,13 +139,11 @@
       <p id="modalText">Are you sure?</p>
       <div class="modal-actions">
         <button id="modalCancel" class="btn btn-cancel">Cancel</button>
-        <button id="modalConfirm" class="btn btn-reject">Confirm</button>
+        <button id="modalConfirm" class="btn" style="background-color: var(--danger-color);">Confirm</button>
       </div>
     </div>
   </div>
 
-  <script src="js/admin.js">
-    
-  </script>
+  <script src="js/admin.js"></script>
 </body>
 </html>

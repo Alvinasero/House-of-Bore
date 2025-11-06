@@ -4,70 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Dashboard - House of Bore</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/home.css" />
-  <style>
-    .dashboard-container {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 1rem;
-    }
-    .order-history table,
-    .returns-history table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 1rem;
-    }
-    .order-history th, .order-history td,
-    .returns-history th, .returns-history td {
-      border: 1px solid #ddd;
-      padding: 8px;
-      text-align: left;
-    }
-    .order-history th,
-    .returns-history th {
-      background-color: #f2f2f2;
-    }
-    .returns-history {
-      margin-top: 3rem;
-    }
-  </style>
+  <link rel="stylesheet" href="css/jumia-inspired.css" />
 </head>
 <body>
-  <header>
-    <h1>HOUSE OF BORE FASHION HUB</h1>
-    <nav>
-      <a href="home.html">Home</a>
-            <a href="dashboard.html" class="active">Dashboard</a>
-      <a href="products.html">Shop</a>
-      <a href="cart.html">🛒(<span id="cart-count">0</span>)</a>
-      <a href="about.html">About</a>
-      <a href="feedback.html">Feedback</a>
+  <header class="main-header">
+    <div class="header-content">
+      <div class="hamburger" id="hamburger">&#9776;</div>
+      <a href="home.html" class="logo">HOUSE OF BORE</a>
+      
+      <nav class="header-icons-right" id="header-icons-right">
+        <a href="dashboard.html" id="welcomeMessage" class="header-action-item">Account</a>
+        <a href="cart.html" class="cart-link header-action-item">🛒 Cart (<span id="cart-count">0</span>)</a>
+        <a href="#" id="logoutBtn" class="hidden header-action-item">Logout</a>
+      </nav>
+    </div>
+    <nav class="mobile-side-nav" id="mobile-side-nav">
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="return.html">Returns</a></li>
+      </ul>
     </nav>
-    <div id="welcomeMessage" class="welcome-message"></div>
-    <button id="logoutBtn" class="btn-logout hidden">Logout</button>
   </header>
 
-  <main class="dashboard-container">
-    <h2 id="dashboard-title">My Dashboard</h2>
-    <a href="return.html" class="btn" style="display: inline-block; margin-bottom: 2rem;">Request a Return</a>
-    <div class="order-history">
-      <h3>My Order History</h3>
-      <div id="orderHistoryContainer">
-        <p>Loading your orders...</p>
+  <main>
+    <section class="card-section">
+      <h2 id="dashboard-title">My Dashboard</h2>
+      <a href="return.html" class="btn" style="margin-bottom: 2rem;">Request a Return</a>
+      
+      <div class="order-history">
+        <h3>My Order History</h3>
+        <div id="orderHistoryContainer">
+          <p>Loading your orders...</p>
+        </div>
       </div>
-    </div>
-
-    <div class="returns-history">
-      <h3>My Return Requests</h3>
-      <div id="returnsHistoryContainer">
-        <p>Loading your return requests...</p>
+  
+      <div class="returns-history" style="margin-top: 2rem;">
+        <h3>My Return Requests</h3>
+        <div id="returnsHistoryContainer">
+          <p>Loading your return requests...</p>
+        </div>
       </div>
-    </div>
-
+    </section>
   </main>
 
   <div id="toast" class="toast"></div>
+  <script src="js/home.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
 </html>
