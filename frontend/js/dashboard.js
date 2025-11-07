@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (orders.length === 0) {
             orderHistoryContainer.innerHTML = '<p>You have not placed any orders yet.</p>';
             return;
-        }
+        } 
 
         const table = `
             <table>
@@ -147,3 +147,6 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchOrderHistory();
     fetchReturnHistory();
 });
+
+
+

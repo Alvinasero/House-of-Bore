@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const logoutBtn = document.getElementById('logoutBtn');
   const featuredProductsContainer = document.getElementById('featuredProducts');
   const searchInput = document.getElementById('searchInput'); // Keep for redirect
-  const searchButton = document.getElementById('searchButton'); // Keep for redirect
   const hamburger = document.getElementById('hamburger');
   const mobileSideNav = document.getElementById('mobile-side-nav'); // Changed from headerNav
   const cartCount = document.getElementById('cart-count'); // Keep cartCount
@@ -45,36 +44,19 @@ if (mobileSideNav) {
   });
 }
 
-
-document.addEventListener("DOMContentLoaded", function() {
-  const hamburger = document.querySelector(".hamburger");
-  const sideNav = document.querySelector(".mobile-side-nav");
-
-  if (!hamburger || !sideNav) return;
-
-  // Toggle side nav open/close
-  hamburger.addEventListener("click", function() {
-    sideNav.classList.toggle("active");
-  });
-
-  // Close side nav when clicking outside
-  document.addEventListener('click', (e) => {
-  if (
-    mobileSideNav.classList.contains('active') &&
-    !mobileSideNav.contains(e.target) &&
-    !hamburger.contains(e.target)
-  ) {
-    mobileSideNav.classList.remove('active');
-    document.body.classList.remove('menu-open');
-  }
+// Close side nav when clicking outside of it
+document.addEventListener('click', (e) => {
+if (
+  mobileSideNav &&
+  hamburger &&
+  mobileSideNav.classList.contains('active') &&
+  !mobileSideNav.contains(e.target) &&
+  !hamburger.contains(e.target)
+) {
+  mobileSideNav.classList.remove('active');
+  document.body.classList.remove('menu-open');
+}
 });
-
-  // Close when clicking on a link
-  sideNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => sideNav.classList.remove("active"));
-  });
-});
-
 
   // --- Update Cart Count ---
   function updateCartCount() {
@@ -96,40 +78,77 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   }
 
-  // --- Search Redirect ---
-  function redirectToSearch() {
-    const searchTerm = searchInput.value.trim();
-    if (searchTerm) {
-      window.location.href = `products.html?search=${encodeURIComponent(searchTerm)}`;
-    }
+  // --- Live Search Filter ---
+  function filterProducts() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const filteredProducts = allProducts.filter(product =>
+      product.name.toLowerCase().includes(searchTerm)
+    );
+    renderProducts(filteredProducts);
   }
 
-  searchButton.addEventListener('click', redirectToSearch);
-  searchInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') redirectToSearch();
-  });
+  // Filter products as the user types.
+  if (searchInput) {
+    searchInput.addEventListener('input', filterProducts);
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') e.preventDefault(); // Prevent form submission if it's in a form
+    });
+  }
   
   function renderProducts(products) {
+    if (!featuredProductsContainer) return; // Don't render if the container doesn't exist
     if (products.length === 0) {
-      featuredProductsContainer.innerHTML = '<p>No featured products available.</p>';
+      // If a search is active, show a different message
+      if (searchInput && searchInput.value) {
+        featuredProductsContainer.innerHTML = '<p>No products found matching your search.</p>';
+      } else {
+        featuredProductsContainer.innerHTML = '<p>No featured products available.</p>';
+      }
       return;
     }
     featuredProductsContainer.innerHTML = products.map(product => `
       <div class="product-card">
-        <a href="javascript:void(0);" onclick="addToCartAndRefresh('${product._id}', '${escapeHtml(product.name)}', ${product.price}, '${BACKEND_URL}/uploads/${product.image}')" title="Add ${escapeHtml(product.name)} to cart">
+        <a href="javascript:void(0);" class="add-to-cart-link" data-product-id="${product._id}" title="Add ${escapeHtml(product.name)} to cart">
           <img src="${BACKEND_URL}/uploads/${product.image}" alt="${escapeHtml(product.name)}" loading="lazy">
         </a>
         <div class="product-card-content">
           <h3>${escapeHtml(product.name)}</h3>
           <p class="price">KES ${product.price.toLocaleString()}</p>
-          <button class="btn" onclick="addToCartAndRefresh('${product._id}', '${escapeHtml(product.name)}', ${product.price}, '${BACKEND_URL}/uploads/${product.image}')">Add to Cart</button>
+          <button class="btn add-to-cart-btn" data-product-id="${product._id}">Add to Cart</button>
         </div>
       </div>
     `).join('');
   }
 
+  // --- Event Delegation for Add to Cart ---
+  if (featuredProductsContainer) {
+    featuredProductsContainer.addEventListener('click', (e) => {
+      // Find the closest button or link with the data-product-id
+      const target = e.target.closest('.add-to-cart-btn, .add-to-cart-link');
+      if (target) {
+        e.preventDefault(); // Prevent link from navigating
+        const productId = target.dataset.productId;
+        const product = allProducts.find(p => p._id === productId);
+  
+        if (product) {
+          // Use the globally available addToCart function from cart.js
+          window.addToCart({
+            id: product._id,
+            name: product.name,
+            price: product.price,
+            image: `${BACKEND_URL}/uploads/${product.image}`
+          });
+          updateCartCount(); // Manually update the cart count in the header
+        }
+      }
+    });
+  }
+
   // --- Initial Load ---
-  fetchFeaturedProducts();
+  // Only fetch featured products if the container exists on the page
+  if (featuredProductsContainer) {
+    fetchFeaturedProducts();
+  }
   updateCartCount();
 });
 
@@ -137,13 +156,4 @@ document.addEventListener("DOMContentLoaded", function() {
 function escapeHtml(str) {
   if (!str) return "";
   return String(str).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
-}
-
-function addToCartAndRefresh(id, name, price, image) {
-  // Assumes cart.js is loaded on the page or its functions are globally available
-  window.addToCart({ id, name, price, image });
-  // Manually update count on this page
-  const cartCountEl = document.getElementById('cart-count');
-  const cart = JSON.parse(localStorage.getItem('shopease_cart') || '[]');
-  cartCountEl.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
 }

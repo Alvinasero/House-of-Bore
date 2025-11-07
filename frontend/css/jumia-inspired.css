@@ -1,4 +1,3 @@
-
 :root {
   --primary-color: #f68b1e; /* Jumia Orange */
   --secondary-color: #282828;
@@ -46,6 +45,11 @@ main {
   margin: 0 auto;
 }
 
+/* --- Utility Class --- */
+.hidden {
+  display: none !important;
+}
+
 /* --- Header --- */
 .main-header {
   background-color: var(--white);
@@ -80,8 +84,8 @@ main {
 .search-bar input {
   width: 100%;
   padding: 10px 15px;
-  border: 1px solid var(--medium-gray);
-  border-radius: 5px 0 0 5px;
+  border: 1px solid var(--medium-gray);  
+  border-radius: 5px;
   font-size: 1rem;
 }
 
@@ -163,13 +167,6 @@ main {
   background-color: var(--light-gray);
   color: var(--primary-color);
 }
-
-/* --- Desktop Main Navigation (Removed as per request) --- */
-/* .main-nav { ... } */
-/* .main-nav ul { ... } */
-/* .main-nav a { ... } */
-/* .main-nav a.active, */
-/* .main-nav a:hover { ... } */
 
 
 /* --- Buttons --- */
@@ -459,64 +456,155 @@ footer {
 
 /* --- Responsiveness --- */
 @media (max-width: 768px) {
-  .search-bar {
-    display: none; /* Hide search bar on mobile header */ 
-  }
+  /* --- (FIX) HEADER RE-STYLE WITH CSS GRID --- */
 
-  .header-nav {
-    display: none; /* Hide desktop header-nav on mobile */
+  .header-content {
+    display: grid;
+    /* 3 Columns: [auto] [1fr] [auto] */
+    grid-template-columns: auto 1fr auto; 
+    /* 2 Rows: [auto] [auto] */
+    grid-template-rows: auto auto;    
+    height: auto;
+    padding: 0.5rem 1rem;
+    align-items: center;
+    gap: 0.5rem 1rem; /* row-gap, column-gap */
+    /* Remove old flex properties */
+    flex-wrap: 0;
+    justify-content: 0;
   }
 
   .hamburger {
-    display: block; /* Show hamburger icon on mobile */
+    display: block;
+    grid-column: 1 / 2; /* Column 1 */
+    grid-row: 1 / 2;    /* Row 1 */
+    /* Reset old flex properties */
+    order: 0;
+    flex-grow: 0; 
+    flex-shrink: 0;
+  }
+  
+  .logo {
+    grid-column: 2 / 3; /* Column 2 */
+    grid-row: 1 / 2;    /* Row 1 */
+    text-align: center;
+    font-size: 1rem; 
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Reset old flex properties */
+    order: 0;
+    flex-grow: 0; 
+    flex-shrink: 0;
   }
 
   .header-icons-right {
-    margin-left: 0; /* Remove auto margin on mobile */
+    grid-column: 3 / 4; /* Column 3 */
+    grid-row: 1 / 2;    /* Row 1 */
+    margin-left: 0;
+    gap: 1rem; 
+    justify-self: end; /* Align to the right */
+    /* Reset old flex properties */
+    order: 0;
+    flex-grow: 0;
+    flex-shrink: 0;
   }
+  
+  .search-bar {
+    display: flex !important; 
+    grid-column: 1 / 4; /* Span all 3 columns */
+    grid-row: 2 / 3;    /* Row 2 */
+    width: 100%;
+    margin: 0.5rem 0 0.25rem 0;
+    position: relative;
+    /* Reset old flex properties */
+    order: 0;
+  }
+  /* --- END OF GRID LAYOUT --- */
 
+
+  /* --- HAMBURGER NAV (No changes) --- */
+  .header-nav {
+    display: none; 
+  }
   .mobile-side-nav {
-    display: block; /* Show mobile side nav container */
+    display: block; 
     position: fixed;
     top: 0;
-    left: -280px; /* Hidden off-screen */
-    width: 280px;
+    left: -280px; 
+    width: 90px;
     height: 100%;
     background-color: var(--white);
     box-shadow: 2px 0 10px rgba(0,0,0,0.2);
     z-index: 1001;
     transition: left 0.3s ease;
-    padding-top: 70px; /* Space for header */
+    padding-top: 70px; /* This might need to be padding-top: 110px or so now */
   }
   .mobile-side-nav.active {
-    left: 0; /* Slide in */
+    left: 0;
   }
 
-  /* Remove main-nav styles for mobile as it's replaced by mobile-side-nav */
-  /* .main-nav ul { flex-direction: column; align-items: center; } */
 
-  /* Adjust header content for mobile */
-  .header-content {
-    height: 60px; /* Slightly smaller header on mobile */
-    padding: 0 1rem;
+  /* --- STYLING FOR SEARCH & ICONS (No changes) --- */
+  .search-bar::before {
+    content: '🔍';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: #757575;
+    z-index: 1;
   }
-  .logo {
-    font-size: 1.3rem;
-    margin-left: 1rem; /* Space between hamburger and logo */
+  .search-bar input {
+    background-color: var(--light-gray);
+    border: none;
+    border-radius: 20px;
+    padding-left: 45px; /* Make space for icon */
   }
-  .header-icons-right {
-    gap: 0.3rem;
-    margin-left: 0; /* Corrected invalid CSS */
+  .search-bar button {
+    display: none; /* Hide the text button */
   }
-  .header-icons-right .header-action-item {
-    font-size: 0.9rem;
+  
+  #welcomeMessage {
+    font-size: 0; /* Hide "Account" text */
+    color: transparent;
+    width: 1.5rem;
+    height: 1.5rem;
+    position: relative;
+    display: inline-block;
   }
-  .header-icons-right .cart-link span {
-    padding: 1px 5px;
+  #welcomeMessage::before {
+    content: '👤';
+    font-size: 1.1rem;
+    color: var(--dark-gray);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .cart-link {
+    position: relative;
+    font-size: 1rem; /* Adjusted emoji size */
+    color: var(--dark-gray);
+    text-decoration: none;
+  }
+  
+  .cart-link span#cart-count {
+    position: absolute;
+    top: -2px;
+    right: -8px;
     font-size: 10px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    padding: 1px 5px;
+    font-weight: bold;
+    line-height: 1;
   }
+  /* --- END OF MOBILE FIXES --- */
 
-  /* Old main-nav styles are now irrelevant */
   .main-nav {
     display: none;
   }
@@ -600,7 +688,8 @@ footer {
 /* Tablet screens (between 769px and 992px) */
 @media (max-width: 992px) {
   .search-bar {
-    display: none; /* Hide search bar on tablet and smaller screens to prevent overlap */
+    /* Kept this empty so it remains visible (desktop style) */
+    /* but gets restyled by the 768px query */
   }
 
   .search-bar input {
@@ -629,7 +718,7 @@ footer {
 /* Small Mobile (max-width: 480px) */
 @media (max-width: 480px) {
   .logo {
-    font-size: 1.1rem;
+    font-size: 1.1rem; /* Even smaller logo for small screens */
   }
 
   .hero {
@@ -677,7 +766,7 @@ footer {
 
   /* Make hamburger nav full-screen overlay */
   .mobile-side-nav {
-    width: 100%;
+    width: 100%px;
     left: -100%;
   }
 
@@ -700,53 +789,4 @@ footer {
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
     gap: 0.5rem;
   }
-}
-
-/* --- Force Hamburger Icon to Show on All Screens --- */
-.hamburger {
-  display: block !important;
-  font-size: 1.8rem;
-  color: var(--secondary-color);
-  cursor: pointer;
-}
-
-/* Optional: Position hamburger neatly next to the logo */
-.header-content {
-  gap: 1rem;
-}
-
-.hamburger:hover {
-  color: var(--primary-color);
-}
-
-
-/* 🔥 Force hamburger to always be visible and clickable */
-.hamburger {
-  display: block !important;
-  font-size: 1.8rem;
-  cursor: pointer;
-  color: var(--secondary-color);
-  background: none;
-  border: none;
-  z-index: 3001;
-  position: relative;
-}
-
-/* 🧭 Make sure the mobile nav slides in correctly on all screens */
-.mobile-side-nav {
-  display: block !important;
-  position: fixed;
-  top: 0;
-  left: -280px;
-  width: 100px;
-  height: 100%;
-  background-color: var(--white);
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
-  z-index: 3000;
-  transition: left 0.3s ease;
-  padding-top: 70px;
-}
-
-.mobile-side-nav.active {
-  left: 0;
 }
