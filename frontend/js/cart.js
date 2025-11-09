@@ -35,10 +35,21 @@ function updateQty(id, qty) {
   const cart = getCart();
   const idx = cart.findIndex(i => i.id === id);
   if (idx > -1) {
-    cart[idx].qty = qty;
-    if (cart[idx].qty <= 0) cart.splice(idx, 1);
-    saveCart(cart);
-    renderCart();
+    const item = cart[idx];
+    // Check against available stock before updating
+    if (qty > item.stock) {
+      showToast(`Only ${item.stock} of ${item.name} available.`, true);
+      // Don't update the cart, just re-render to reset the input field value
+      renderCart();
+      return;
+    }
+
+    item.qty = qty;
+    if (item.qty <= 0) {
+      cart.splice(idx, 1); // Remove item if quantity is 0 or less
+    }
+    saveCart(cart); // Save the updated cart
+    renderCart(); // Re-render to reflect changes
   }
 }
 
@@ -60,7 +71,7 @@ function renderCart() {
       <img src="${item.image || 'images/placeholder.png'}" alt="${item.name}">
       <div style="flex:1;">
         <h4>${item.name}</h4>
-        <p>KES ${item.price.toLocaleString()} x <input type="number" min="1" value="${item.qty}" onchange="updateQty('${item.id}', parseInt(this.value))" style="width:70px"></p>
+        <p>KES ${item.price.toLocaleString()} x <input type="number" min="1" max="${item.stock}" value="${item.qty}" onchange="updateQty('${item.id}', parseInt(this.value))" style="width:70px"></p>
       </div>
       <div>
         <button class="btn" style="background-color: var(--danger-color);" onclick="removeFromCart('${item.id}')">Remove</button>
