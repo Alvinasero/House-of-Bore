@@ -64,60 +64,69 @@ router.post("/stk-push", requireAuth, async (req, res) => {
 
 // M-PESA CALLBACK HANDLER
 router.post("/callback", async (req, res) => {
-  console.log("M-Pesa Callback Received:", JSON.stringify(req.body, null, 2));
+  console.log("--- M-Pesa Callback Received ---");
+  console.log(JSON.stringify(req.body, null, 2));
 
-  const callbackData = req.body.Body.stkCallback;
-  const resultCode = callbackData.ResultCode;
+  // It's crucial to wrap the entire logic in a try...catch block
+  // to ensure you always send a success response to Safaricom.
+  try {
+    const callbackData = req.body.Body.stkCallback;
+    if (!callbackData) {
+      throw new Error("Invalid callback payload structure received.");
+    }
 
-  // Find the pending payment using the CheckoutRequestID
-  const payment = await Payment.findOne({ checkoutRequestId: callbackData.CheckoutRequestID });
-  if (!payment) {
-    console.error(`❌ Payment with CheckoutRequestID ${callbackData.CheckoutRequestID} not found.`);
-    return res.status(200).json({ ResultCode: 0, ResultDesc: "Accepted" });
-  }
+    const resultCode = callbackData.ResultCode;
+    const checkoutRequestId = callbackData.CheckoutRequestID;
 
-  payment.raw = req.body; // Store the full callback payload
+    console.log(`Processing callback for CheckoutRequestID: ${checkoutRequestId}`);
 
-  if (resultCode === 0) { // --- PAYMENT WAS SUCCESSFUL ---
-    const metadata = callbackData.CallbackMetadata.Item;
-    const transactionCode = metadata.find(i => i.Name === "MpesaReceiptNumber").Value;
+    const payment = await Payment.findOne({ checkoutRequestId: checkoutRequestId });
+    if (!payment) {
+      console.error(`❌ Payment with CheckoutRequestID ${checkoutRequestId} not found.`);
+      // Still respond with success to prevent Safaricom from retrying.
+      return res.status(200).json({ ResultCode: 0, ResultDesc: "Accepted" });
+    }
 
-    payment.mpesaReceiptNumber = transactionCode;
-    payment.status = 'completed';
+    payment.raw = req.body; // Store the full callback payload for debugging
 
-    try {
+    if (resultCode === 0) { // --- PAYMENT WAS SUCCESSFUL ---
+      console.log("✅ Payment successful.");
+      const metadata = callbackData.CallbackMetadata.Item;
+      const transactionCode = metadata.find(i => i.Name === "MpesaReceiptNumber").Value;
+
+      payment.mpesaReceiptNumber = transactionCode;
+      payment.status = 'completed';
+
       const newOrder = new Order({
         user: payment.user.id,
-        customerName: payment.user.name,
-        items: payment.items, // Use the saved items
+        customerName: payment.customerName, // Use the name from the payment record
+        address: payment.address,         // Use the address from the payment record
+        items: payment.items,
         total: payment.amount,
         phone: payment.phone,
         transactionCode: transactionCode,
-        status: 'Paid', // Or 'Processing'
-        address: payment.address, // Use the saved address
+        status: 'Paid',
       });
       await newOrder.save();
+      console.log(`📦 Order created successfully: ${newOrder._id}`);
 
-      // --- DECREMENT STOCK ---
       for (const item of payment.items) {
-        await Product.findByIdAndUpdate(item.id, {
-          $inc: { stock: -item.qty } // Decrement stock by the quantity purchased
-        });
+        await Product.findByIdAndUpdate(item.id, { $inc: { stock: -item.qty } });
       }
       console.log("📦 Stock updated for purchased items.");
 
-      console.log("📦 Order created successfully:", newOrder._id);
-    } catch (orderError) {
-      console.error("❌ Error creating order after payment:", orderError);
+    } else { // --- PAYMENT FAILED OR WAS CANCELLED ---
+      console.log("❌ Payment failed or was cancelled. Reason:", callbackData.ResultDesc);
+      payment.status = 'failed';
     }
 
-  } else {
-    // --- PAYMENT FAILED OR WAS CANCELLED ---
-    console.log("❌ Payment failed or was cancelled. Reason:", callbackData.ResultDesc);
-    payment.status = 'failed';
-  }
+    await payment.save();
+    console.log(`💾 Payment record ${payment._id} updated to status: ${payment.status}`);
 
-  await payment.save();
+  } catch (error) {
+    console.error("--- 🚨 UNHANDLED ERROR IN CALLBACK ---");
+    console.error(error);
+  }
 
   // Respond to Safaricom to acknowledge receipt of the callback
   res.status(200).json({ ResultCode: 0, ResultDesc: "Accepted" });
