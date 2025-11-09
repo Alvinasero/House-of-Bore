@@ -26,7 +26,7 @@ router.post("/stk-push", requireAuth, async (req, res) => {
       PartyA: phone,
       PartyB: process.env.MPESA_BUSINESS_SHORT_CODE, // "174379" For CustomerPayBillOnline, PartyB is same as BusinessShortCode
       PhoneNumber: phone,
-      CallBackURL: "https://house-of-bore-fashionhub.onrender.com/payments/callback",
+      CallBackURL: "https://house-of-bore-fashionhub.onrender.com/api/payments/callback",
       AccountReference: "HouseOfBore",
       TransactionDesc: "E-commerce payment",
       TransactionType: "CustomerPayBillOnline",
