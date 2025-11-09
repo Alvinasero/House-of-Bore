@@ -1,7 +1,8 @@
 // admin.js
 // Replace with your backend base URL
 const BACKEND_URL = "https://house-of-bore-fashionhub.onrender.com";
-let returnsTableBody, ordersTableBody, feedbackTableBody, productTableBody, addProductForm, refreshBtn;
+let returnsTableBody, ordersTableBody, feedbackTableBody, productTableBody, addProductForm, refreshBtn; // Declared here
+let adminProducts = []; // Global array to store products
 
 document.addEventListener('DOMContentLoaded', () => {
   if (!ensureAuth()) return;
@@ -256,7 +257,7 @@ async function deleteFeedback(id) {
 /* --- Products Section --- */
 async function loadProducts() {
   productTableBody.innerHTML = "<tr><td colspan='6'>Loading...</td></tr>";
-  try {
+  try { // The colspan will be updated to 8 after this change
     // This is a public route, so we can use normal fetch
     const res = await fetch(`${BACKEND_URL}/api/products`);
     const data = await res.json();
@@ -264,56 +265,85 @@ async function loadProducts() {
       productTableBody.innerHTML = "<tr><td colspan='6'>No products found.</td></tr>";
       return;
     }
+    adminProducts = data; // Store fetched products globally
     productTableBody.innerHTML = data.map((p, i) => makeProductRow(p, i)).join("");
   } catch (err) {
-    productTableBody.innerHTML = "<tr><td colspan='6'>Failed to load products.</td></tr>";
+    productTableBody.innerHTML = "<tr><td colspan='8'>Failed to load products.</td></tr>"; // Updated colspan
     console.error(err);
   }
 }
 
 function makeProductRow(p, index) {
+  const product = p.product || p; // Handle both nested and flat structures
+  const sizeDisplay = product.size || 'N/A'; // Display size as a string
   return `
-    <tr data-id="${p._id}">
+    <tr data-id="${product._id}">
       <td>${index + 1}</td>
-      <td><img src="${BACKEND_URL}/uploads/${p.image}" alt="${escapeHtml(p.name)}" width="50" loading="lazy" /></td>
-      <td id="name-${p._id}">${escapeHtml(p.name)}</td>
-      <td id="category-${p._id}">${escapeHtml(p.category)}</td>
-      <td id="price-${p._id}">${p.price}</td>
-      <td id="actions-${p._id}">
-        <button class="btn-small btn-edit" onclick="toggleEditState('${p._id}')">Edit</button>
-        <button class="btn-small btn-reject" onclick="deleteProduct('${p._id}')">Delete</button>
+      <td><img src="${BACKEND_URL}/uploads/${product.image}" alt="${escapeHtml(product.name)}" width="50" loading="lazy" /></td>
+      <td id="name-${product._id}">${escapeHtml(product.name)}</td>
+      <td id="category-${product._id}">${escapeHtml(product.category)}</td>
+      <td id="price-${product._id}">${product.price}</td>
+      <td id="size-${product._id}">${escapeHtml(sizeDisplay)}</td>
+      <td id="stock-${product._id}">${product.stock}</td>
+      <td id="actions-${product._id}">
+        <button class="btn-small btn-edit" onclick="toggleEditState('${product._id}')">Edit</button>
+        <button class="btn-small btn-reject" onclick="deleteProduct('${product._id}')">Delete</button>
       </td>
     </tr>
   `;
 }
 
 function toggleEditState(productId) {
-  const nameCell = document.getElementById(`name-${productId}`);
-  const priceCell = document.getElementById(`price-${productId}`);
-  const actionsCell = document.getElementById(`actions-${productId}`);
+  const productToEdit = adminProducts.find(p => p._id === productId);
+  if (!productToEdit) {
+    console.error('Product not found for editing:', productId);
+    return;
+  }
 
+  const nameCell = document.getElementById(`name-${productId}`);
+  const categoryCell = document.getElementById(`category-${productId}`);
+  const priceCell = document.getElementById(`price-${productId}`);
+  const sizeCell = document.getElementById(`size-${productId}`);
+  const stockCell = document.getElementById(`stock-${productId}`);
+  const actionsCell = document.getElementById(`actions-${productId}`);
   // Store original values in case of cancellation
-  const originalName = nameCell.textContent;
-  const originalPrice = priceCell.textContent;
+  const originalProductData = {
+    _id: productToEdit._id,
+    name: productToEdit.name,
+    category: productToEdit.category,
+    price: productToEdit.price,
+    size: productToEdit.size, // Use actual size, not 'N/A'
+    stock: productToEdit.stock,
+  };
 
   // Create input fields
-  nameCell.innerHTML = `<input type="text" id="edit-name-${productId}" value="${originalName}" class="form-control">`;
-  priceCell.innerHTML = `<input type="number" id="edit-price-${productId}" value="${originalPrice}" class="form-control">`;
+  nameCell.innerHTML = `<input type="text" id="edit-name-${productId}" value="${escapeHtml(originalProductData.name)}" class="form-control">`;
+  categoryCell.innerHTML = `<input type="text" id="edit-category-${productId}" value="${escapeHtml(originalProductData.category)}" class="form-control">`;
+  priceCell.innerHTML = `<input type="number" id="edit-price-${productId}" value="${originalProductData.price}" class="form-control" step="any">`;
+  sizeCell.innerHTML = `<input type="text" id="edit-size-${productId}" value="${escapeHtml(originalProductData.size || '')}" class="form-control">`; // Use empty string if size is null/undefined
+  stockCell.innerHTML = `<input type="number" id="edit-stock-${productId}" value="${originalProductData.stock}" class="form-control">`;
 
   // Update buttons
   actionsCell.innerHTML = `
     <button class="btn-small btn-approve" onclick="saveProduct('${productId}')">Save</button>
-    <button class="btn-small btn-cancel" onclick="cancelEdit('${productId}', '${escapeHtml(originalName)}', '${originalPrice}')">Cancel</button>
+    <button class="btn-small btn-cancel" onclick='cancelEdit(${JSON.stringify(originalProductData)})'>Cancel</button>
   `;
 }
 
-function cancelEdit(productId, originalName, originalPrice) {
+function cancelEdit(originalProductData) {
+  const productId = originalProductData._id;
   const nameCell = document.getElementById(`name-${productId}`);
+  const categoryCell = document.getElementById(`category-${productId}`);
   const priceCell = document.getElementById(`price-${productId}`);
+  const sizeCell = document.getElementById(`size-${productId}`);
+  const stockCell = document.getElementById(`stock-${productId}`);
   const actionsCell = document.getElementById(`actions-${productId}`);
-
-  nameCell.innerHTML = originalName;
-  priceCell.innerHTML = originalPrice;
+  
+  nameCell.textContent = escapeHtml(originalProductData.name);
+  categoryCell.textContent = escapeHtml(originalProductData.category);
+  priceCell.textContent = originalProductData.price;
+  sizeCell.textContent = escapeHtml(originalProductData.size || 'N/A'); // Display 'N/A' if empty
+  stockCell.textContent = originalProductData.stock;
 
   actionsCell.innerHTML = `
     <button class="btn-small btn-edit" onclick="toggleEditState('${productId}')">Edit</button>
@@ -323,27 +353,39 @@ function cancelEdit(productId, originalName, originalPrice) {
 
 async function saveProduct(productId) {
   const newName = document.getElementById(`edit-name-${productId}`).value;
+  const newCategory = document.getElementById(`edit-category-${productId}`).value;
   const newPrice = document.getElementById(`edit-price-${productId}`).value;
+  const newSize = document.getElementById(`edit-size-${productId}`).value;
+  const newStock = document.getElementById(`edit-stock-${productId}`).value;
 
-  if (!newName || !newPrice) {
-    showToast('Name and price cannot be empty.', true);
+  if (!newName || !newPrice || !newStock) {
+    showToast('Name, price, and stock cannot be empty.', true);
     return;
   }
 
   try {
     const res = await authFetch(`${BACKEND_URL}/api/products/${productId}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: newName, price: newPrice }),
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name: newName,
+        category: newCategory,
+        price: newPrice,
+        size: newSize,
+        stock: newStock,
+      }),
     });
-
     if (!res.ok) {
       const errorData = await res.json();
       throw new Error(errorData.message || 'Failed to update product');
     }
-
+    const updatedProduct = await res.json(); // Parse response here
     showToast('Product updated successfully!');
-    await loadProducts(); // Refresh the product list to show updated values
+    // Update the UI instantly without a full reload.
+    const newRow = makeProductRow(updatedProduct, 0); // Index doesn't matter for this update
+    document.querySelector(`tr[data-id="${productId}"]`).outerHTML = newRow.replace(`<td>1</td>`, `<td>${document.getElementById(`name-${productId}`).closest('tr').querySelector('td:first-child').innerText}</td>`); // Preserve original index
   } catch (err) {
     showToast(`Error: ${err.message}`, true);
     console.error("Update product error:", err);
@@ -396,7 +438,7 @@ function escapeHtml(str) {
   if (!str) return "";
   return String(str)
     .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
+    .replaceAll("<", "&lt;")
     .replaceAll(">","&gt;")
     .replaceAll('"',"&quot;")
     .replaceAll("'","&#039;");

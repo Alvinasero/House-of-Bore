@@ -18,7 +18,7 @@ router.get('/', async (req, res) => {
 
 // Create product (admin)
 router.post('/', requireAuth, upload.single('image'), async (req, res) => {
-  const { name, price, category, description } = req.body;
+  const { name, price, category, description, stock, size } = req.body;
   if (!req.file) {
     return res.status(400).json({ message: 'Product image is required.' });
   }
@@ -29,6 +29,8 @@ router.post('/', requireAuth, upload.single('image'), async (req, res) => {
       price,
       category,
       description,
+      stock,
+      size, // Save as a string
       image: req.file.filename // Save the path to the image
     });
     await p.save();
@@ -41,8 +43,14 @@ router.post('/', requireAuth, upload.single('image'), async (req, res) => {
 
 // Update & Delete (admin)
 router.put('/:id', requireAuth, async (req, res) => {
-  const p = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true });
-  res.json(p);
+  try {
+    const updateData = { ...req.body };
+
+    const product = await Product.findByIdAndUpdate(req.params.id, updateData, { new: true });
+    res.json(product);
+  } catch (err) {
+    res.status(500).json({ message: 'Error updating product' });
+  }
 });
 
 router.delete('/:id', requireAuth, async (req, res) => {

@@ -54,18 +54,25 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    productGrid.innerHTML = productsToRender.map(product => `
+    productGrid.innerHTML = productsToRender.map(product => {
+      const isSoldOut = product.stock === 0;
+      const priceDisplay = isSoldOut ? `KES 0` : `KES ${product.price.toLocaleString()}`;
+      const cartButton = isSoldOut
+        ? `<button class="btn" disabled>Sold Out</button>`
+        : `<button class="btn add-to-cart-btn" data-product-id="${product._id}">Add to Cart</button>`;
+
+      return `
       <div class="product-card">
-        <a href="javascript:void(0);" class="add-to-cart-link" data-product-id="${product._id}" title="Add ${escapeHtml(product.name)} to cart">
+        <a href="javascript:void(0);" class="${isSoldOut ? '' : 'add-to-cart-link'}" data-product-id="${product._id}" title="${isSoldOut ? 'Sold Out' : `Add ${escapeHtml(product.name)} to cart`}">
           <img src="${BACKEND_URL}/uploads/${product.image}" alt="${escapeHtml(product.name)}" loading="lazy">
         </a>
         <div class="product-card-content">
           <h3>${escapeHtml(product.name)}</h3>
-          <p class="price">KES ${product.price.toLocaleString()}</p>
-          <button class="btn add-to-cart-btn" data-product-id="${product._id}">Add to Cart</button>
+          <p class="price">${priceDisplay}</p>
+          ${cartButton}
         </div>
       </div>
-    `).join('');
+    `}).join('');
   }
 
   productGrid.addEventListener('click', (e) => {

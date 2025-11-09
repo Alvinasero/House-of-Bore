@@ -106,18 +106,30 @@ if (
       }
       return;
     }
-    featuredProductsContainer.innerHTML = products.map(product => `
+    featuredProductsContainer.innerHTML = products.map(product => {
+      // Format size for display, handling cases where it might be empty
+      const sizeDisplay = product.size ? `Size: ${product.size}` : 'Size: N/A';
+      const isSoldOut = product.stock === 0;
+      const stockDisplay = isSoldOut ? `<s>Stock: 0</s>` : `Stock: ${product.stock}`;
+      const priceDisplay = isSoldOut ? `KES 0` : `KES ${product.price.toLocaleString()}`;
+      const cartButton = isSoldOut
+        ? `<button class="btn" disabled>Sold Out</button>`
+        : `<button class="btn add-to-cart-btn" data-product-id="${product._id}">Add to Cart</button>`;
+
+      return `
       <div class="product-card">
-        <a href="javascript:void(0);" class="add-to-cart-link" data-product-id="${product._id}" title="Add ${escapeHtml(product.name)} to cart">
+        <a href="${isSoldOut ? 'javascript:void(0);' : `javascript:void(0);`}" class="${isSoldOut ? '' : 'add-to-cart-link'}" data-product-id="${product._id}" title="${isSoldOut ? 'Sold Out' : `Add ${escapeHtml(product.name)} to cart`}">
           <img src="${BACKEND_URL}/uploads/${product.image}" alt="${escapeHtml(product.name)}" loading="lazy">
         </a>
         <div class="product-card-content">
           <h3>${escapeHtml(product.name)}</h3>
-          <p class="price">KES ${product.price.toLocaleString()}</p>
-          <button class="btn add-to-cart-btn" data-product-id="${product._id}">Add to Cart</button>
+          <p class="product-meta">${escapeHtml(sizeDisplay)}</p>
+          <p class="product-meta">${stockDisplay}</p>
+          <p class="price">${priceDisplay}</p>
+          ${cartButton}
         </div>
       </div>
-    `).join('');
+    `}).join('');
   }
 
   // --- Event Delegation for Add to Cart ---

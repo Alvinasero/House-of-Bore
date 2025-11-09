@@ -344,6 +344,14 @@ form textarea {
   border: 1px solid var(--medium-gray);
   border-radius: 4px;
 }
+
+/* Increase width for specific admin product table edit inputs */
+#productTableBody .form-control[id^="edit-price-"],
+#productTableBody .form-control[id^="edit-size-"],
+#productTableBody .form-control[id^="edit-stock-"] {
+  min-width: 120px; /* Adjust this value as needed */
+}
+
 /* --- Tables (for Dashboard) --- */
 table {
   width: 100%;

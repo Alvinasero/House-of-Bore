@@ -6,7 +6,9 @@ const ProdSchema = new mongoose.Schema({
   price: Number,
   category: String,
   gender: String, // 'men' | 'women'
+  size: String,
   image: String,
+  
   stock: { type: Number, default: 0 },
   createdAt: { type: Date, default: Date.now }
 });

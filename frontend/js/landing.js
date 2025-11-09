@@ -100,18 +100,30 @@ document.addEventListener('DOMContentLoaded', () => {
       featuredProductsGrid.innerHTML = '<p>No featured products available.</p>';
       return;
     }
-    featuredProductsGrid.innerHTML = products.map(product => `
+    featuredProductsGrid.innerHTML = products.map(product => {
+      // Format size for display, handling cases where it might be empty
+      const sizeDisplay = product.size ? `Size: ${product.size}` : 'Size: N/A';
+      const isSoldOut = product.stock === 0;
+      const stockDisplay = isSoldOut ? `<s>Stock: 0</s>` : `Stock: ${product.stock}`;
+      const priceDisplay = isSoldOut ? `KES 0` : `KES ${product.price.toLocaleString()}`;
+      const cartButton = isSoldOut
+        ? `<button class="btn" disabled>Sold Out</button>`
+        : `<a href="#authSection" class="btn">Sign In to Shop</a>`;
+
+      return `
       <div class="product-card">
-        <a href="#authSection" title="Sign in to shop this item">
+        <a href="${isSoldOut ? 'javascript:void(0);' : '#authSection'}" title="${isSoldOut ? 'Sold Out' : 'Sign in to shop this item'}">
           <img src="${BACKEND_URL}/uploads/${product.image}" alt="${escapeHtml(product.name)}" loading="lazy">
         </a>
         <div class="product-card-content">
           <h3>${escapeHtml(product.name)}</h3>
-          <p class="price">KES ${product.price.toLocaleString()}</p>
-          <a href="#authSection" class="btn">Sign In to Shop</a>
+          <p class="product-meta">${escapeHtml(sizeDisplay)}</p>
+          <p class="product-meta">${stockDisplay}</p>
+          <p class="price">${priceDisplay}</p>
+          ${cartButton}
         </div>
       </div>
-    `).join('');
+    `}).join('');
   }
 
   function escapeHtml(str) {
