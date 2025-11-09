@@ -24,10 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
     checkoutForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         paymentStatus.textContent = 'Processing payment... Please check your phone to enter your M-Pesa PIN.';
-        const phone = document.getElementById('phone').value;
-    const fullName = document.getElementById('fullName').value;
-    const address = document.getElementById('address').value;
-    const mpesaPhone = document.getElementById('mpesaPhone').value; // Renamed for clarity
+        const fullName = document.getElementById('fullName').value;
+        const address = document.getElementById('address').value;
+        const mpesaPhone = document.getElementById('mpesaPhone').value; // Renamed for clarity
         const cart = JSON.parse(localStorage.getItem('shopease_cart') || '[]');
 
         if (cart.length === 0) {
