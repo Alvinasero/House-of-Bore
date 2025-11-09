@@ -148,9 +148,9 @@ if (
             id: product._id,
             name: product.name,
             price: product.price,
-            image: `${BACKEND_URL}/uploads/${product.image}`
+            image: `${BACKEND_URL}/uploads/${product.image}`,
+            stock: product.stock // Pass stock to the function
           });
-          updateCartCount(); // Manually update the cart count in the header
         }
       }
     });
@@ -163,6 +163,35 @@ if (
   }
   updateCartCount();
 });
+
+// --- OVERRIDE AND IMPROVE addToCart ---
+// By defining this here, it becomes the global addToCart function for all pages including this script.
+window.addToCart = function(product) {
+  let cart = JSON.parse(localStorage.getItem('shopease_cart') || '[]');
+  const existingItem = cart.find(item => item.id === product.id);
+
+  if (existingItem) {
+    // Check stock before increasing quantity
+    if (existingItem.qty < product.stock) {
+      existingItem.qty++;
+      showToast(`${product.name} quantity updated to ${existingItem.qty}.`);
+    } else {
+      showToast(`Cannot add more. Only ${product.stock} of ${product.name} in stock.`, true);
+      return; // Stop execution
+    }
+  } else {
+    // Check stock before adding a new item
+    if (product.stock > 0) {
+      cart.push({ ...product, qty: 1 });
+      showToast(`${product.name} added to cart.`);
+    } else {
+      showToast(`${product.name} is out of stock.`, true);
+      return; // Stop execution
+    }
+  }
+  localStorage.setItem('shopease_cart', JSON.stringify(cart));
+  document.dispatchEvent(new Event('cartUpdated')); // Dispatch event for cart count update
+};
 
 // Helper functions to be globally available
 function escapeHtml(str) {

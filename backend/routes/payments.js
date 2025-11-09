@@ -1,6 +1,7 @@
 import express from "express";
 import mpesa from "../config/mpesa.js";
 import Order from "../models/Order.js";
+import Product from "../models/product.js"; // Import the Product model
 import Payment from "../models/payment.js"; // Import the Payment model
 import requireAuth from '../middleware/auth.js'; // We need user context
 
@@ -93,6 +94,15 @@ router.post("/callback", async (req, res) => {
         status: 'Paid', // Or 'Processing'
       });
       await newOrder.save();
+
+      // --- DECREMENT STOCK ---
+      for (const item of payment.items) {
+        await Product.findByIdAndUpdate(item.id, {
+          $inc: { stock: -item.qty } // Decrement stock by the quantity purchased
+        });
+      }
+      console.log("📦 Stock updated for purchased items.");
+
       console.log("📦 Order created successfully:", newOrder._id);
     } catch (orderError) {
       console.error("❌ Error creating order after payment:", orderError);

@@ -55,6 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     productGrid.innerHTML = productsToRender.map(product => {
+      // Add size and stock display logic, consistent with other pages
+      const sizeDisplay = product.size ? `Size: ${product.size}` : 'Size: N/A';
+      const stockDisplay = product.stock === 0 ? `<s>Stock: 0</s>` : `Stock: ${product.stock}`;
       const isSoldOut = product.stock === 0;
       const priceDisplay = isSoldOut ? `KES 0` : `KES ${product.price.toLocaleString()}`;
       const cartButton = isSoldOut
@@ -68,6 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
         </a>
         <div class="product-card-content">
           <h3>${escapeHtml(product.name)}</h3>
+          <p class="product-meta">${escapeHtml(sizeDisplay)}</p>
+          <p class="product-meta">${stockDisplay}</p>
           <p class="price">${priceDisplay}</p>
           ${cartButton}
         </div>
@@ -88,7 +93,8 @@ document.addEventListener('DOMContentLoaded', () => {
           id: product._id,
           name: product.name,
           price: product.price,
-          image: `${BACKEND_URL}/uploads/${product.image}`
+          image: `${BACKEND_URL}/uploads/${product.image}`,
+          stock: product.stock // Pass stock to the function
         });
       }
     }
