@@ -12,6 +12,8 @@ const PaymentSchema = new mongoose.Schema({
         id: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
         name: String
     },
+    customerName: String, // New field
+    address: String,     // New field
     items: [{
         name: String,
         qty: Number,

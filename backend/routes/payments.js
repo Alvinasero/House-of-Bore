@@ -10,7 +10,7 @@ const router = express.Router();
 // Use requireAuth to get the logged-in user's details
 router.post("/stk-push", requireAuth, async (req, res) => {
   // The frontend sends `total`, `phone`, and `items`.
-  const { phone, total: amount, items } = req.body;
+  const { phone, total: amount, items, customerName, address } = req.body; // Destructure new fields
 
   // Basic validation to ensure we have the necessary data.
   if (!phone || amount === undefined || amount <= 0) {
@@ -43,6 +43,8 @@ router.post("/stk-push", requireAuth, async (req, res) => {
         name: req.user.name,
       },
       items: items, // Save the cart items
+      customerName: customerName, // Save new field
+      address: address,           // Save new field
     });
     await newPayment.save();
 
@@ -92,6 +94,7 @@ router.post("/callback", async (req, res) => {
         phone: payment.phone,
         transactionCode: transactionCode,
         status: 'Paid', // Or 'Processing'
+        address: payment.address, // Use the saved address
       });
       await newOrder.save();
 
