@@ -5,6 +5,8 @@ import Product from "../models/product.js"; // Import the Product model
 import Payment from "../models/payment.js"; // Import the Payment model
 import requireAuth from '../middleware/auth.js'; // We need user context
 import generateReceipt from "../utils/generateReceipt.js"; // Import the receipt generator
+import fs from "fs";
+import path from "path";
 
 const router = express.Router();
 
@@ -107,7 +109,7 @@ router.post("/callback", async (req, res) => {
         items: payment.items,
         total: payment.amount,
         phone: payment.phone,
-        transactionCode: transactionCode,
+        transactionCode: transactionCode, // This was correct
         status: 'Paid',
       });
       await newOrder.save();
@@ -119,11 +121,7 @@ router.post("/callback", async (req, res) => {
       console.log("📦 Stock updated for purchased items.");
 
       // --- GENERATE RECEIPT ---
-      await generateReceipt({
-        transactionCode: newOrder.transactionCode,
-        amount: payment.amount,
-        phone: payment.phone,
-      });
+      await generateReceipt(newOrder);
 
     } else { // --- PAYMENT FAILED OR WAS CANCELLED ---
       console.log("❌ Payment failed or was cancelled. Reason:", callbackData.ResultDesc);
@@ -155,6 +153,42 @@ router.get('/status/:checkoutRequestId', async (req, res) => {
   } catch (error) {
     console.error("Error fetching payment status:", error);
     res.status(500).json({ message: "Server Error" });
+  }
+});
+
+// @route   GET /api/payments/receipt/:orderId
+// @desc    Download a PDF receipt for an order
+// @access  Private
+router.get("/receipt/:orderId", requireAuth, async (req, res) => {
+  const { orderId } = req.params;
+
+  try {
+    const order = await Order.findById(orderId);
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    // Verify that the user owns the order
+    if (order.user.toString() !== req.user.id) {
+      return res.status(403).json({ message: "Unauthorized" });
+    }
+
+    const receiptPath = path.resolve(process.cwd(), 'receipts', `receipt-${order.transactionCode}.pdf`);
+
+    // Check if the receipt file exists
+    if (!fs.existsSync(receiptPath)) {
+      return res.status(404).json({ message: "Receipt not found. It might still be generating." });
+    }
+
+    // Set appropriate headers for file download
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="receipt-${order.transactionCode}.pdf"`);
+
+    // Stream the file to the response
+    fs.createReadStream(receiptPath).pipe(res);
+  } catch (error) {
+    console.error("Error fetching receipt:", error);
+    res.status(500).json({ message: "Server error while fetching receipt" });
   }
 });
 

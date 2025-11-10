@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <th>Date</th>
                         <th>Total</th>
                         <th>Status</th>
+                        <th>Receipt</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -81,6 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <td>${new Date(order.createdAt).toLocaleDateString()}</td>
                             <td>KES ${order.total.toLocaleString()}</td>
                             <td>${order.status}</td>
+                            <td><a href="${BACKEND_URL}/api/payments/receipt/${order._id}" class="btn btn-small" download>Download</a></td>
                         </tr>
                     `).join('')}
                 </tbody>
@@ -147,6 +149,3 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchOrderHistory();
     fetchReturnHistory();
 });
-
-
-
