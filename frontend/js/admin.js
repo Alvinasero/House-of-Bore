@@ -138,17 +138,17 @@ async function deleteReturn(id) {
 
 /* --- Orders section (simple) --- */
 async function loadOrders() {
-  ordersTableBody.innerHTML = "<tr><td colspan='7'>Loading...</td></tr>";
+  ordersTableBody.innerHTML = "<tr><td colspan='9'>Loading...</td></tr>";
   try {
     const res = await authFetch(`${BACKEND_URL}/api/orders/recent`);
     const data = await res.json();
     if (!Array.isArray(data) || data.length === 0) {
-      ordersTableBody.innerHTML = "<tr><td colspan='7'>No recent orders.</td></tr>";
+      ordersTableBody.innerHTML = "<tr><td colspan='9'>No recent orders.</td></tr>";
       return;
     }
     ordersTableBody.innerHTML = data.map(o => makeOrderRow(o)).join("");
   } catch (err) {
-    ordersTableBody.innerHTML = "<tr><td colspan='7'>Failed to load orders.</td></tr>";
+    ordersTableBody.innerHTML = "<tr><td colspan='9'>Failed to load orders.</td></tr>";
     console.error(err);
   }
 }
@@ -158,7 +158,9 @@ function makeOrderRow(o) {
   return `
     <tr data-id="${o._id}">
       <td>${o._id}</td>
-      <td>${escapeHtml(o.customerName || o.phone || "")}</td>
+      <td>${escapeHtml(o.customerName || "N/A")}</td>
+      <td>${escapeHtml(o.address || "N/A")}</td>
+      <td>${escapeHtml(o.phone || "N/A")}</td>
       <td>${escapeHtml(itemsHtml)}</td>
       <td>${o.total}</td>
       <td>${escapeHtml(o.transactionCode || "—")}</td>

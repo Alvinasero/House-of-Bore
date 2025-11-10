@@ -8,10 +8,7 @@ const orderSchema = new mongoose.Schema({
         required: true,
         ref: 'User'
     },
-    customerName: {
-        type: String,
-        required: true,
-    },
+
     items: [{
         name: { type: String, required: true },
         qty: { type: Number, required: true },
