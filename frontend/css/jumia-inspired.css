@@ -378,6 +378,12 @@ th {
   font-weight: bold;
 }
 
+/* Make history tables scrollable on small screens */
+#orderHistoryContainer,
+#returnsHistoryContainer {
+  overflow-x: auto;
+}
+
 /* --- Cart Item Styling --- */
 .cart-item {
   display: flex;
