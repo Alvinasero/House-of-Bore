@@ -82,13 +82,63 @@ document.addEventListener('DOMContentLoaded', () => {
                             <td>${new Date(order.createdAt).toLocaleDateString()}</td>
                             <td>KES ${order.total.toLocaleString()}</td>
                             <td>${order.status}</td>
-                            <td><a href="${BACKEND_URL}/api/payments/receipt/${order._id}" class="btn btn-small" download>Download</a></td>
+                            <td><button class="btn btn-small download-receipt-btn" data-order-id="${order._id}">Download</button></td>
                         </tr>
                     `).join('')}
                 </tbody>
             </table>
         `;
         orderHistoryContainer.innerHTML = table;
+    }
+    // --- Event Listener for Download Buttons ---
+    orderHistoryContainer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('download-receipt-btn')) {
+            const orderId = e.target.dataset.orderId;
+            downloadReceipt(orderId);
+        }
+    });
+
+
+    // --- Download Receipt Logic ---
+    async function downloadReceipt(orderId) {
+        showToast('Preparing your receipt...');
+        try {
+            const res = await fetch(`${BACKEND_URL}/api/payments/receipt/${orderId}`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!res.ok) {
+                const errorData = await res.json();
+                throw new Error(errorData.message || 'Could not download receipt.');
+            }
+
+            // Get the filename from the Content-Disposition header
+            const disposition = res.headers.get('Content-Disposition');
+            let filename = `receipt-${orderId}.pdf`; // A fallback filename
+            if (disposition && disposition.indexOf('attachment') !== -1) {
+                const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                const matches = filenameRegex.exec(disposition);
+                if (matches != null && matches[1]) {
+                    filename = matches[1].replace(/['"]/g, '');
+                }
+            }
+
+            const blob = await res.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            a.remove();
+        } catch (error) {
+            showToast(error.message, true);
+            console.error('Error downloading receipt:', error);
+        }
     }
 
     // --- Fetch and Display Return History ---
@@ -142,6 +192,24 @@ document.addEventListener('DOMContentLoaded', () => {
             </table>
         `;
         returnsHistoryContainer.innerHTML = table;
+    }
+
+    // --- Toast Notification Logic ---
+    let toastTimeout;
+    function showToast(message, isError = false) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.className = 'toast show'; // Ensure base class is always present
+        if (isError) {
+            toast.classList.add('error');
+        }
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.className = 'toast'; // Remove show and error classes
+        }, 3000);
     }
 
     // --- Initial Load ---
