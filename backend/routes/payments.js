@@ -4,6 +4,7 @@ import Order from "../models/Order.js";
 import Product from "../models/product.js"; // Import the Product model
 import Payment from "../models/payment.js"; // Import the Payment model
 import requireAuth from '../middleware/auth.js'; // We need user context
+import generateReceipt from "../utils/generateReceipt.js"; // Import the receipt generator
 
 const router = express.Router();
 
@@ -27,6 +28,7 @@ router.post("/stk-push", requireAuth, async (req, res) => {
       PartyB: process.env.MPESA_BUSINESS_SHORT_CODE, // "174379" For CustomerPayBillOnline, PartyB is same as BusinessShortCode
       PhoneNumber: phone,
       CallBackURL: "https://house-of-bore-fashionhub.onrender.com/api/payments/callback",
+
 
       AccountReference: "HouseOfBore",
       TransactionDesc: "E-commerce payment",
@@ -115,6 +117,13 @@ router.post("/callback", async (req, res) => {
         await Product.findByIdAndUpdate(item.id, { $inc: { stock: -item.qty } });
       }
       console.log("📦 Stock updated for purchased items.");
+
+      // --- GENERATE RECEIPT ---
+      await generateReceipt({
+        transactionCode: newOrder.transactionCode,
+        amount: payment.amount,
+        phone: payment.phone,
+      });
 
     } else { // --- PAYMENT FAILED OR WAS CANCELLED ---
       console.log("❌ Payment failed or was cancelled. Reason:", callbackData.ResultDesc);
