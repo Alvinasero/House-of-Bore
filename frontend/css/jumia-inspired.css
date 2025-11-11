@@ -704,6 +704,12 @@ footer {
 .modal-actions .btn-cancel { background-color: #6c757d; }
 .modal-actions .btn-cancel:hover { background-color: #5a6268; }
     
+/* Make admin product rows clickable */
+.product-table-body tr:not(.edit-mode):hover {
+  background-color: #f9f9f9;
+  cursor: pointer;
+}
+
 
 /* --- Extra Responsive Enhancements --- */
 

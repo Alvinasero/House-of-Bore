@@ -36,6 +36,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function showSkeletonLoader(container, rows = 3, cols = 4) {
+        let skeletonHTML = `
+            <table>
+                <tbody>`;
+        for (let i = 0; i < rows; i++) {
+            skeletonHTML += '<tr>';
+            for (let j = 0; j < cols; j++) {
+                skeletonHTML += '<td><div class="skeleton skeleton-text"></div></td>';
+            }
+            skeletonHTML += '</tr>';
+        }
+        skeletonHTML += `</tbody></table>`;
+        container.innerHTML = skeletonHTML;
+    }
+
     // --- Fetch and Display Order History ---
     async function fetchOrderHistory() {
         try {
@@ -59,6 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderOrderHistory(orders) {
+        orderHistoryContainer.classList.remove('skeleton-container');
         if (orders.length === 0) {
             orderHistoryContainer.innerHTML = '<p>You have not placed any orders yet.</p>';
             return;
@@ -144,6 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Fetch and Display Return History ---
     async function fetchReturnHistory() {
         try {
+            showSkeletonLoader(returnsHistoryContainer, 2, 4);
             const res = await fetch(`${BACKEND_URL}/api/returns/my-returns`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -214,6 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Initial Load ---
     updateCartCount();
+    showSkeletonLoader(orderHistoryContainer, 4, 5); // Show skeleton before fetching
     fetchOrderHistory();
     fetchReturnHistory();
 });
