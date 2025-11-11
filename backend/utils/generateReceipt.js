@@ -40,6 +40,29 @@ async function generateReceipt(order) {
        .stroke();
   }
 
+  function generateInvoiceTable(doc, y, items) {
+    let i;
+    const tableTop = y + 25;
+
+    doc.font("Helvetica-Bold");
+    // Table Headers
+    generateTableRow(doc, tableTop, "Item Description", "Qty", "Unit Price", "Subtotal");
+    generateHr(doc, tableTop + 20);
+    doc.font("Helvetica");
+
+    let currentY = tableTop + 30;
+    for (i = 0; i < items.length; i++) {
+        const item = items[i];
+        const subtotal = item.price * item.qty;
+        generateTableRow(doc, currentY, item.name, item.qty, `KES ${item.price.toLocaleString()}`, `KES ${subtotal.toLocaleString()}`);
+        currentY += 25;
+    }
+    
+    generateHr(doc, currentY - 5);
+    // Return the Y position for the next element
+    return currentY;
+  }
+
   function generateRow(doc, y, label, value) {
     doc.fontSize(10)
        .fillColor(primaryColor)
@@ -49,6 +72,15 @@ async function generateReceipt(order) {
        .text(value, 200, y, { align: "left" });
   }
 
+  function generateTableRow(doc, y, item, qty, unitCost, lineTotal) {
+    doc
+      .fontSize(10)
+      .text(item, 50, y, { width: 240 })
+      .text(qty.toString(), 280, y, { width: 50, align: "right" })
+      .text(unitCost, 340, y, { width: 90, align: "right" })
+      .text(lineTotal, 450, y, { width: 100, align: "right" });
+  }
+
   // --- HEADER SECTION ---
   // If you have a logo, uncomment the line below and add the path
   // doc.image("path/to/logo.png", 50, 45, { width: 50 });
@@ -56,14 +88,14 @@ async function generateReceipt(order) {
   doc.fillColor(accentColor)
      .fontSize(20)
      .font("Helvetica-Bold")
-     .text("HOUSE OF BORE", 50, 57, { align: "left" }); // Adjust X if using logo
+     .text("HOUSE OF BORE", 50, 57, { align: "left" }); 
 
   doc.fontSize(10)
      .font("Helvetica")
      .text("Official Payment Receipt", 50, 80, { align: "left" });
 
   doc.fontSize(10)
-     .text("123 Bore Street, Nairobi", 200, 65, { align: "right" })
+     .text("Kibabii Delvic 1st Floor, Bungoma", 200, 65, { align: "right" })
      .text("support@houseofbore.com", 200, 80, { align: "right" });
 
   doc.moveDown();
@@ -90,9 +122,12 @@ async function generateReceipt(order) {
   doc.font("Helvetica-Bold").text("Delivery Address:", 50, infoTop + 65);
   doc.font("Helvetica").text(order.address, 200, infoTop + 65, { width: 300 });
 
+  // --- ITEMS TABLE ---
+  const tableTop = 320;
+  const totalY = generateInvoiceTable(doc, tableTop, order.items);
+
   // --- TOTAL AMOUNT SECTION (Highlighted) ---
-  const totalTop = 330;
-  
+  const totalTop = totalY + 20;
   // Draw a background box for the total
   doc.rect(50, totalTop, 500, 50)
      .fill(lightGrey);
@@ -107,7 +142,7 @@ async function generateReceipt(order) {
      .text(`KES ${order.total.toLocaleString()}`, 300, totalTop + 15, { align: "right" });
 
   // --- FOOTER ---
-  const footerTop = 500;
+  const footerTop = totalTop + 100;
   generateHr(doc, footerTop);
   
   doc.fontSize(10)
